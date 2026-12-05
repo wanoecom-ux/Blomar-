@@ -30,6 +30,26 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json());
 
+// --- Access log / sniffer ---------------------------------------------------
+// Every request the counter makes is logged: method, path, source IP and
+// User-Agent. This is how you identify your counter's firmware generation —
+// point the counter here, power-cycle it, and watch which routes it hits.
+// Set ACCESS_LOG=false to silence it once things work.
+if ((process.env.ACCESS_LOG ?? 'true') !== 'false') {
+  app.use((req, res, next) => {
+    const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    const ua = req.get('user-agent') || '-';
+    const known = ['/number', '/'].includes(req.path) ||
+      /^\/v1\.0\//.test(req.path) || /\/number$/.test(req.path) ||
+      req.path.startsWith('/admin') || req.path === '/healthz';
+    console.log(
+      `[req] ${new Date().toISOString()} ${req.method} ${req.originalUrl} ` +
+        `from=${ip} ua="${ua}"${known ? '' : '  <-- UNKNOWN ROUTE (firmware may differ)'}`,
+    );
+    next();
+  });
+}
+
 function send(res, body) {
   res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.type('application/json');
