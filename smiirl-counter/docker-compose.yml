@@ -1,0 +1,22 @@
+services:
+  smiirl:
+    build: .
+    container_name: smiirl-counter
+    restart: unless-stopped
+    # Map host port 80 (what the counter expects) to the container.
+    ports:
+      - "80:8080"
+    environment:
+      PORT: 8080
+      API_HOST: api.smiirl.com
+      PROVIDER: ${PROVIDER:-manual}
+      INITIAL_NUMBER: ${INITIAL_NUMBER:-0}
+      LONG_POLL: ${LONG_POLL:-false}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      # Shopify (uncomment PROVIDER=shopify in .env)
+      SHOPIFY_SHOP: ${SHOPIFY_SHOP:-}
+      SHOPIFY_ACCESS_TOKEN: ${SHOPIFY_ACCESS_TOKEN:-}
+      SHOPIFY_METRIC: ${SHOPIFY_METRIC:-orders_count}
+      SHOPIFY_BASELINE: ${SHOPIFY_BASELINE:-0}
+    volumes:
+      - ./data:/app/data
