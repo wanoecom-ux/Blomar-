@@ -1,0 +1,19 @@
+[Unit]
+Description=Smiirl counter server (self-hosted api.smiirl.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/smiirl-counter
+EnvironmentFile=/opt/smiirl-counter/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=3
+# Allow binding port 80 without running as full root:
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+User=smiirl
+Group=smiirl
+
+[Install]
+WantedBy=multi-user.target
