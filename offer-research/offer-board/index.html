@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE work: a merchant's offer desk, exact and calm
+   IDEA the store's own buy box, set beside a research ledger of who already sells memberships
+   PICTURE the live phone-width buy box, redrawn as every field changes, with the money it makes under it
+   COLOUR white / night #0d0e18, ink #14110f, ultramarine #1d2bd8 leads, vermilion only for risks
+   TYPE Spectral 600 for titles and prices, Inter for everything else
+   LAYOUT laptop: ledger left (5/13), board right (8/13) split editor | preview; phone: board first, preview above editor */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#596070,#a0a5ba);--line:light-dark(#e2e4ea,#2a2e44);--panel:light-dark(#f4f5f8,#151829);--blue:light-dark(#1d2bd8,#8d97ff);--blue-soft:light-dark(#eef0ff,#1c2152);--warn:light-dark(#c4372a,#ff8f80);--warn-soft:light-dark(#fff0ee,#3b1d1f);--on-blue:light-dark(#fff,#0d0e18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.top{max-width:1440px;margin:0 auto;padding:28px max(4vw,16px) 4px}
+h1{font:600 clamp(32px,4vw,44px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.lede{margin:0;color:var(--mute);max-width:70ch}
+.cols{display:grid;gap:28px;max-width:1440px;margin:0 auto;padding:18px max(4vw,16px) 56px}
+h2{font:600 24px/1.15 Spectral,Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:22px 0 8px}
+.note{color:var(--mute);font-size:14px;margin:0 0 12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brands{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.brands li{display:grid;gap:3px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.bn a{font-weight:700;font-size:17px}
+.dom{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.terms{font-weight:600}
+.perks,.how{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.none{background:var(--panel);color:var(--mute)}
+.leads{margin:0;padding-left:18px;font-size:14px}
+.leads li{margin:6px 0}
+.leads a{font-weight:600}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.bhead h2{margin:0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.status{flex-basis:100%;font-size:14px;color:var(--mute);min-height:1.5em;margin:6px 0 0}
+button{font:600 14px/1 Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+button.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bgrid{display:grid;gap:18px;margin-top:8px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 6px}
+legend{font:600 18px/1.2 Spectral,Georgia,serif;padding:0 8px 0 0}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.f{display:grid;gap:4px;align-content:end}
+.f.wide{grid-column:1/-1}
+label{font-size:13px;font-weight:600;color:var(--mute)}
+input[type=text],select,textarea{font:16px/1.3 Inter,sans-serif;width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:112px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--ink)}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.sub{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0 0 10px;background:var(--bg)}
+.subh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:14px}
+.phone{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:18px 16px}
+.pv-name{font:600 22px/1.15 Spectral,Georgia,serif;margin:0 0 6px}
+.pv-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:16px}
+.pv-price b{font:600 28px/1 Spectral,Georgia,serif}
+s{color:var(--mute);font-weight:400}
+.save{font-size:13px;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tier{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;padding:14px 12px 12px;margin:0 0 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.tier[aria-checked=true]{border-color:var(--blue);background:var(--blue-soft)}
+.dot{grid-row:1/3;align-self:start;margin-top:3px;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute)}
+.tier[aria-checked=true] .dot{border:6px solid var(--blue)}
+.t-label{font-size:13px;color:var(--mute)}
+.t-deal{display:block;font-weight:700}
+.t-price{text-align:right;font-weight:700;white-space:nowrap}
+.t-price s{display:block;font-size:13px}
+.t-line{grid-column:2/4;font-size:13px;color:var(--blue);font-weight:600}
+.t-gifts{grid-column:2/4;list-style:none;margin:4px 0 0;padding:0;font-size:13px}
+.badge{position:absolute;top:-11px;right:12px;font-size:13px;font-weight:700;background:var(--blue);color:var(--on-blue);padding:1px 9px;border-radius:999px;white-space:nowrap}
+.gifts{border:1.5px dashed var(--line);border-radius:12px;padding:10px;margin:0 0 12px}
+.gifts p{margin:0 0 8px;font-size:13px;font-weight:700}
+.grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:8px}
+.gift{display:grid;gap:2px;align-content:start;font-size:13px;text-align:center;padding:8px 6px;border-radius:8px;background:var(--panel)}
+.gift.locked{opacity:.6}
+.gift .gi{font-weight:700;color:var(--blue)}
+.gift.locked .gi{color:var(--mute)}
+.gift svg{vertical-align:-2px}
+.club{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding:12px;margin:0 0 12px;border:1.5px dashed var(--blue);border-radius:12px;cursor:pointer;color:var(--ink);font-size:16px;font-weight:400}
+.club input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.club .cn{font-weight:700}
+.club .cp{grid-column:2;font-size:13px;color:var(--mute)}
+.club .ct{grid-column:2;font-size:13px;font-weight:600}
+.urg{font-size:13px;font-weight:600;color:var(--warn);margin:0 0 8px;text-align:center}
+.cta{display:grid;place-items:center;gap:3px;width:100%;min-height:58px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-size:17px;padding:10px}
+.cta small{font-weight:500;font-size:13px;opacity:.85}
+.pv-foot{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
+.econ h3{margin-top:20px}
+.big{font:600 clamp(32px,4vw,42px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;color:var(--blue)}
+.big span{font:500 15px/1.3 Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.calc{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--blue)}
+.bar.club i{background:color-mix(in srgb,var(--blue) 45%,transparent)}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:5.5em}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;font-weight:600;color:var(--mute)}
+td{font-variant-numeric:tabular-nums}
+.neg{color:var(--warn);font-weight:600}
+@media(min-width:760px){.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.live{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:2px}}
+@media(max-width:759px){.live{order:-1}}
+@media(min-width:1100px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:40px}}
+@media(max-width:1099px){.board{order:-1}}
+@media(max-width:600px){.board{padding:14px 12px;border-radius:12px}.phone{padding:14px 12px}table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:7em minmax(0,1fr) auto}}
+</style>
+</head>
+<body>
+<main id="app">
+<header class="top">
+<h1>Offer board</h1>
+<p class="lede">Stores that bill a monthly membership on a product you only buy once, and our own offer to shape beside them.</p>
+</header>
+<div class="cols">
+<section class="ledger" aria-labelledby="lh">
+<h2 id="lh">Who sells a membership on a buy-once product</h2>
+<p class="note" id="ledger-sum">Checked on the stores' own pages on 7 Dec 2026.</p>
+<div class="filters" role="group" aria-label="Filter stores"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="warranty" aria-pressed="false">Warranty perk</button><button type="button" data-filter="clean" aria-pressed="false">Clear opt-in</button></div>
+<ol class="brands" id="brands"></ol>
+<h3>Leads not yet confirmed</h3>
+<ul class="leads" id="leads"></ul>
+<p class="note" style="margin-top:14px">Left out on purpose: memberships that run through an app or a connected device (Eight Sleep, Whoop, Ring and the like). Everything here works for any product you buy once and never refill.</p>
+</section>
+<section class="board" aria-labelledby="bh">
+<div class="bhead">
+<h2 id="bh">Our offer</h2>
+<div class="actions">
+<button type="button" id="save" class="primary" disabled>Save offer</button>
+<button type="button" id="discard" disabled>Discard changes</button>
+<button type="button" id="copy">Copy summary</button>
+<button type="button" id="sample">Reset to sample</button>
+</div>
+<p class="status" id="status" role="status"></p>
+</div>
+<p class="note" id="samplenote">Sample offer for a buy-once gadget. Replace every field with ours, then save.</p>
+<div class="bgrid">
+<form class="editor" id="editor" autocomplete="off"></form>
+<div class="live">
+<div class="phone" id="preview" role="radiogroup" aria-label="Buy box preview"></div>
+<div class="econ" id="econ"></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script type="application/json" id="state">null</script>
+<script>
+{
+// The page saves itself: on Save it rebuilds this document with the new state and publishes it.
+// HEAD must match the <head> above (minus the style, which is read from #css).
+const APP = document.getElementById('app').innerHTML;
+const CSS = document.getElementById('css').textContent;
+const JS = document.currentScript.textContent;
+const HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Offer Board</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+const cur0 = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+const nf = new Intl.NumberFormat('en-US', {maximumFractionDigits:1});
+const fmt = n => cur.format(Number.isFinite(n) ? n : 0);
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[^0-9.\-]/g, '')); return Number.isFinite(n) ? n : 0; };
+const clone = o => JSON.parse(JSON.stringify(o));
+const LOCK = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
+
+const BRANDS = [
+  {name:'Rivanta', url:'https://tryrivanta.com/products/powerbank', product:'Emergency solar power bank, $49.99, with buy-2-get-1 bundles', club:'Survival Club', terms:'First month free, then $14.95/month', usd:14.95, warranty:true, perks:'Lifetime warranty, free returns, exclusive discounts, early access to new products', how:'Checkbox under the bundles. Direct visitors see it unticked with the price; visitors from Facebook and Google ads get it pre-ticked with the price removed. Trustpilot reviewers complain about the $14.95 charges.', flag:'warn', tag:'Pre-ticked for ad traffic'},
+  {name:'Shellblaster', url:'https://shellblaster.co', product:'HydroStrike water blaster, $89 (blasters $19–149)', club:'Blaster Club', terms:'First cycle free, then $14.99–29.99 every 28 days', usd:14.99, warranty:true, perks:'Free broken-part replacement, 1-year warranty, free shipping on future orders, member savings', how:'Checkbox in the buy box, “Add Blaster Club membership”, kept unticked. The page is A/B testing $19.99 against $29.99 (Appstle Memberships). The closest match to Rivanta.', flag:'ok', tag:'Opt-in checkbox'},
+  {name:'TibaToes', url:'https://tibatoes.com', product:'Montessori toys, $22–60', club:'TibaToes VIP Club', terms:'$4.99 every 30 days, no trial', usd:4.99, warranty:true, perks:'Free replacements for life, an extra year of warranty, free shipping, 15% off', how:'Sold as its own product (Kaching Subscriptions), not seen on the main product page.', flag:'ok', tag:'Sold separately'},
+  {name:'Masterplank', url:'https://masterplankuk.com', product:'Oak dining tables, £1,745–2,499', club:'Lifetime Warranty Club', terms:'£11.99/month, minimum 12 payments', usd:null, warranty:true, perks:'Unlimited damage replacement claims (£100 excess each), an extra 10% off, giveaways', how:'Its own product in the site menu, to be bought within 6 weeks of the table (Appstle). A pure warranty-as-subscription.', flag:'ok', tag:'Sold separately'},
+  {name:'CRNCY', url:'https://crncyco.com', product:'Photo pendants, $25–79', club:'CRNCY VIP', terms:'First month $0.99 (sold as “free”), then $12.99/month', usd:12.99, warranty:true, perks:'Lifetime warranty on VIP orders, 20% off, free shipping, early access', how:'The product page shows a “VIP price” and says to pick the membership at checkout (Appstle Memberships).', flag:'ok', tag:'VIP price shown'},
+  {name:'Evolve Mala', url:'https://evolvemala.com', product:'Bracelets, $12–35', club:'VIP+ Club', terms:'First month free, then $6.99/month', usd:6.99, warranty:true, perks:'Free lifetime warranty, 40% off, early access', how:'Pop-up before checkout: “Yes, join VIP+ and check out” or “Decline and continue”. Product pages show a VIP+ price.', flag:'ok', tag:'Opt-in pop-up'},
+  {name:'Blunt Cases', url:'https://bluntcases.com', product:'Phone cases, $45–75', club:'Style Club', terms:'$14.99/month, no trial', usd:14.99, warranty:false, perks:'$5 off every case, free shipping, members-only drops, a welcome gift', how:'A line in the buy box: “Members pay $40.00 … Join and add this case for $40.00”.', flag:'ok', tag:'Member price in buy box'},
+  {name:'VH Listings', url:'https://vhlistings.com', product:'Streetwear and belts, $26–89', club:'VIP Membership', terms:'First month free, then $30/month', usd:30, warranty:false, perks:'30% off, free priority shipping, priority support', how:'An upsell row with a “+” in the cart drawer, not added by default (Seal Subscriptions).', flag:'ok', tag:'Cart upsell'},
+  {name:'Shapermint', url:'https://shapermint.com', product:'Shapewear', club:'Shapermint Club', terms:'90 days free, then $4.99/month, billed quarterly', usd:4.99, warranty:false, perks:'Free priority shipping, member discounts, partner perks', how:'Offered at checkout, at the shipping step, or after purchase.', flag:'ok', tag:'Opt-in at checkout'},
+  {name:'Beverly Goods', url:'https://beverlygoods.com/pages/vip-club', product:'Home, travel and outdoor gear', club:'VIP Club', terms:'28 days free, then $29.99 every 28 days', usd:29.99, warranty:false, perks:'Member pricing, free shipping, a deals portal, early access, priority support', how:'Checkbox on the product page. Its terms page is reported to say every order enrolls you, which conflicts.', flag:'ok', tag:'Opt-in checkbox'},
+  {name:'Scorched Life', url:'https://scorchedlife.com/info/vip', product:'Training aids', club:'Scorched VIP Club', terms:'30 days free, then $24.13/month', usd:24.13, warranty:false, perks:'Free shipping, 30% off, 5% cashback, $10 store credit a month, a free sign-up gift', how:'Opt-in at checkout by choosing the free gift. The footer says 2024, so it may be stale.', flag:'ok', tag:'Opt-in via gift'},
+  {name:'AmericaGadgets', url:'https://americagadgets.com/pages/vip-club', product:'About 100 gadgets at $13–60', club:'VIP Club', terms:'$49.99 every 28 days', usd:49.99, warranty:false, perks:'VIP-only store, discounted and members-only products', how:'Couldn’t see where it’s offered; the VIP page asks for a member email.', flag:'none', tag:'Not visible'},
+  {name:'Tulas', url:'https://tulas.co', product:'Necklaces and rings, $32–40', club:'Tulas Rewards Club', terms:'First order $0, then $39.99 every 28 days, paid back as store credit', usd:39.99, warranty:false, perks:'Up to 20% off, store credit, free shipping', how:'You have to choose “Guest” in the cart to avoid joining. Dozens of active ads; Trustpilot reviewers describe a $0 line they couldn’t remove.', flag:'warn', tag:'Opt-out in cart'},
+  {name:'SelectBasics', url:'https://selectbasics.com/pages/membership', product:'Bathroom, grooming and tech accessories', club:'SelectBasics VIP Club', terms:'28-day intro, then $29.99 every 28 days', usd:29.99, warranty:false, perks:'50% off, free shipping, the same deals portal as Beverly Goods', how:'Every purchase enrolls you. Billing runs outside Shopify’s subscriptions.', flag:'warn', tag:'Auto-enrolled'},
+  {name:'NovaLift', url:'https://shopnovalift.com', product:'Microcurrent face massager, $99', club:'NovaLift Club', terms:'$39.99 membership, billed outside Shopify', usd:39.99, warranty:false, perks:'Members-only VIP products', how:'Membership is checked through a third-party checkout. Trustpilot reviewers report $49.99 monthly charges and charges after cancelling.', flag:'warn', tag:'Complaints'},
+  {name:'MyNovaPaw', url:'https://mynovapaw.com', product:'Dog sofa blanket, $39.95 (plus consumables)', club:'VIP membership', terms:'$59.99/month after an intro period', usd:59.99, warranty:false, perks:'About 80% off, free shipping', how:'Two buttons: “VIP Add to Cart” and “Guest Add to Cart”.', flag:'none', tag:'VIP or guest button'}
+];
+const LEADS = [
+  {name:'rivantashop.us', url:'https://rivantashop.us', note:'A Vitra Brands sister site of Rivanta. It shows the Survival Club as “Preview only, no enrollment or charges”.'},
+  {name:'valerie-mason.com', url:'https://valerie-mason.com', note:'Jewelry. Reviewers describe a $0 “Lifetime Warranty” line they couldn’t untick that became a $29.95 VIP charge every 4 weeks. Blocked behind a bot check.'},
+  {name:'zertoo.com', url:'https://zertoo.com', note:'Zertoo Club VIP: 21-day trial, then $29.99/month, with a 1-year extended warranty on all orders (search snippet).'},
+  {name:'aureonlabs.com', url:'https://aureonlabs.com', note:'Mattress toppers: 14-day trial, then $29.90/month, with a 1-year warranty (search snippet).'},
+  {name:'jordancraig.com', url:'https://jordancraig.com', note:'A $19/month membership with a $1.95 first month (search snippet).'},
+  {name:'fallenyetnotforgotten.com', url:'https://fallenyetnotforgotten.com', note:'A $30/month membership through Recharge; how it’s offered wasn’t checked.'},
+  {name:'verniershop.com, lavishivy.com, moonlightmint.co', url:'https://verniershop.com', note:'Complaints and terms describe $29.98–40 VIP fees, mostly every 28 days. The sites blocked our checks.'}
+];
+const SAMPLE = {
+  sample:true,
+  product:{name:'Solar power bank', price:49.99, compare:69.99, cost:11.5, ship:6},
+  tiers:[
+    {label:'For you', deal:'One power bank', badge:'', paid:1, free:0, price:49.99},
+    {label:'For you + one', deal:'Buy 2, get 1 free', badge:'Most popular', paid:2, free:1, price:99.99},
+    {label:'For the family', deal:'Buy 3, get 2 free', badge:'Best value', paid:3, free:2, price:149.99}
+  ],
+  pick:1,
+  gifts:[
+    {name:'Spare braided cable', value:12.99, cost:0.9, tier:1, members:true},
+    {name:'Mini solar lantern', value:24.99, cost:3.2, tier:2, members:false},
+    {name:'Blackout prep guide (PDF)', value:19, cost:0, tier:3, members:false}
+  ],
+  club:{on:true, name:'Ready Club', price:14.95, trial:30, perks:'Lifetime warranty while you’re a member\nFree returns\n20% off every reorder\nA members-only gift in every order'},
+  extras:{guarantee:30, ship:'Ships within 24 hours', urgency:''},
+  model:{orders:1000, optin:20, months:3, perkcost:1}
+};
+
+let saved = null;
+try { saved = JSON.parse($('state').textContent); } catch (e) { saved = null; }
+if (!saved || !Array.isArray(saved.tiers)) saved = clone(SAMPLE);
+const savedJSON = JSON.stringify(saved);
+const KEY = 'offer-board-draft';
+let state = clone(saved), note = '';
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (d && d.base === savedJSON && JSON.stringify(d.state) !== savedJSON) { state = d.state; note = 'Restored your unsaved edits from this browser.'; }
+} catch (e) {}
+let viewPick = state.pick, viewClub = false, art = null, artKnown = false;
+
+const get = p => p.split('.').reduce((o, k) => o == null ? o : o[k], state);
+function set(p, v) { const ks = p.split('.'); let o = state; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length - 1]] = v; }
+const perksOf = c => String(c.perks || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+let filter = 'all';
+function ledger() {
+  const list = BRANDS.filter(b => filter === 'all' || (filter === 'warranty' ? b.warranty : b.flag === 'ok'));
+  $('brands').innerHTML = list.map(b => `<li><div class="bn"><a href="${esc(b.url)}">${esc(b.name)}</a><span class="dom">${esc(b.url.replace(/^https:\/\//, ''))}</span><span class="tag ${b.flag}">${esc(b.tag)}</span>${b.warranty ? '<span class="tag">Warranty perk</span>' : ''}</div><div>${esc(b.product)}</div><div><span class="terms">${esc(b.club)}:</span> ${esc(b.terms)}</div><div class="perks">${esc(b.perks)}</div><div class="how">${esc(b.how)}</div></li>`).join('');
+  $('leads').innerHTML = LEADS.map(l => `<li><a href="${esc(l.url)}">${esc(l.name)}</a>: ${esc(l.note)}</li>`).join('');
+  for (const b of document.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+  const ps = BRANDS.map(b => b.usd).filter(v => v != null), w = BRANDS.filter(b => b.warranty).length, risky = BRANDS.filter(b => b.flag === 'warn').length;
+  $('ledger-sum').textContent = `${BRANDS.length} stores confirmed on 7 Dec 2026, ${w} of them with a warranty or replacement perk. US clubs cost ${fmt(Math.min(...ps))} to ${fmt(Math.max(...ps))} a month or every 4 weeks, usually after a free first month. ${risky} sign people up without a clear opt-in, which is the part not to copy.`;
+}
+document.querySelector('.filters').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) { filter = b.dataset.filter; ledger(); } });
+
+function F(path, label, o = {}) {
+  const id = 'f-' + path.replace(/\./g, '-'), v = get(path);
+  if (o.t === 'check') return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" data-k="${path}"${v ? ' checked' : ''}>${label}</label>`;
+  if (o.t === 'area') return `<div class="f wide"><label for="${id}">${label}</label><textarea id="${id}" data-k="${path}">${esc(v)}</textarea></div>`;
+  if (o.t === 'sel') return `<div class="f"><label for="${id}">${label}</label><select id="${id}" data-k="${path}" data-n="1">${o.opts.map(([val, l]) => `<option value="${val}"${num(v) === val ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`;
+  return `<div class="f${o.w ? ' wide' : ''}"><label for="${id}">${label}</label><input type="text" id="${id}" data-k="${path}"${o.n ? ' data-n="1" inputmode="decimal"' : ''} value="${esc(v)}"></div>`;
+}
+
+function editor() {
+  const tiers = state.tiers.map((x, i) => `<div class="sub"><div class="subh"><span>Bundle ${i + 1}</span><label class="chk" for="pick-${i}"><input type="radio" name="pick" id="pick-${i}" value="${i}" data-k="pick" data-n="1"${state.pick === i ? ' checked' : ''}>Pre-selected</label></div><div class="fg">${F(`tiers.${i}.deal`, 'Deal name', {w:1})}${F(`tiers.${i}.label`, 'Header')}${F(`tiers.${i}.badge`, 'Badge')}${F(`tiers.${i}.paid`, 'Paid units', {n:1})}${F(`tiers.${i}.free`, 'Free units', {n:1})}${F(`tiers.${i}.price`, 'Price $', {n:1})}</div></div>`).join('');
+  const gifts = state.gifts.map((x, i) => `<div class="sub"><div class="subh"><span>Gift ${i + 1}</span><button type="button" data-act="rm" data-i="${i}">Remove</button></div><div class="fg">${F(`gifts.${i}.name`, 'Gift', {w:1})}${F(`gifts.${i}.value`, 'Value shown $', {n:1})}${F(`gifts.${i}.cost`, 'Our cost $', {n:1})}${F(`gifts.${i}.tier`, 'Unlocks at', {t:'sel', opts:[[1, 'Bundle 1 and up'], [2, 'Bundle 2 and up'], [3, 'Bundle 3']]})}</div>${F(`gifts.${i}.members`, 'Members only (locked unless the membership is ticked)', {t:'check'})}</div>`).join('');
+  $('editor').innerHTML = `<fieldset><legend>Product</legend><div class="fg">${F('product.name', 'Name', {w:1})}${F('product.price', 'Price $', {n:1})}${F('product.compare', 'Compare-at $', {n:1})}${F('product.cost', 'Unit cost $', {n:1})}${F('product.ship', 'Shipping per order $', {n:1})}</div></fieldset>
+<fieldset><legend>Bundles</legend>${tiers}</fieldset>
+<fieldset><legend>Free gifts</legend>${gifts || '<p class="note">No gifts yet.</p>'}<button type="button" data-act="add">Add a gift</button></fieldset>
+<fieldset><legend>Membership</legend>${F('club.on', 'Offer a membership in the buy box', {t:'check'})}<div class="fg">${F('club.name', 'Name', {w:1})}${F('club.price', 'Price a month $', {n:1})}${F('club.trial', 'Free days', {n:1})}${F('club.perks', 'Perks, one per line', {t:'area'})}</div><p class="note" style="margin-top:8px">The box always starts unticked and shows its price. Pre-ticking it, as Rivanta does for ad visitors, brings chargebacks and FTC risk.</p></fieldset>
+<fieldset><legend>Around the button</legend><div class="fg">${F('extras.guarantee', 'Guarantee days', {n:1})}${F('extras.ship', 'Shipping line', {w:1})}${F('extras.urgency', 'Urgency line, only if true', {w:1})}</div></fieldset>
+<fieldset><legend>Assumptions for the numbers</legend><div class="fg">${F('model.orders', 'Orders a month', {n:1})}${F('model.optin', 'Join rate %', {n:1})}${F('model.months', 'Paid months per member', {n:1})}${F('model.perkcost', 'Perk cost per member a month $', {n:1})}</div></fieldset>`;
+}
+
+function calc() {
+  const p = state.product, c = state.club, m = state.model;
+  const rows = state.tiers.map((t, i) => {
+    const units = num(t.paid) + num(t.free), price = num(t.price), compare = units * num(p.compare);
+    const gifts = state.gifts.filter(g => num(g.tier) <= i + 1);
+    const cost = units * num(p.cost) + gifts.reduce((a, g) => a + num(g.cost), 0) + num(p.ship);
+    return {t, i, units, price, compare, save:compare - price, each:units ? price / units : 0, gifts, cost, margin:price - cost};
+  });
+  const members = c.on ? num(m.orders) * num(m.optin) / 100 * num(m.months) : 0;
+  const unit = num(c.price) - num(m.perkcost);
+  return {rows, members, net:members * unit, perOrder:c.on ? num(m.optin) / 100 * num(m.months) * unit : 0};
+}
+
+function preview(k) {
+  const p = state.product, c = state.club, x = state.extras, r = k.rows[viewPick] || k.rows[0];
+  const tiers = k.rows.map(q => {
+    const own = state.gifts.filter(g => num(g.tier) === q.i + 1);
+    return `<div class="tier" role="radio" tabindex="0" aria-checked="${q.i === viewPick}" data-pick="${q.i}">${q.t.badge ? `<span class="badge">${esc(q.t.badge)}</span>` : ''}<span class="dot"></span><span><span class="t-label">${esc(q.t.label)}</span><span class="t-deal">${esc(q.t.deal)}</span></span><span class="t-price">${fmt(q.price)}${q.save > 0 ? `<s>${fmt(q.compare)}</s>` : ''}</span><span class="t-line">${q.units} ${q.units === 1 ? 'unit' : 'units'} · ${fmt(q.each)} each${q.save > 0 ? ` · you save ${fmt(q.save)}` : ''}</span>${own.length ? `<ul class="t-gifts">${own.map(g => `<li>+ Free ${esc(g.name)} (${fmt(num(g.value))} value)${g.members ? ', members only' : ''}</li>`).join('')}</ul>` : ''}</div>`;
+  }).join('');
+  const gifts = state.gifts.map(g => {
+    const tierOk = num(g.tier) <= viewPick + 1, open = tierOk && (!g.members || (c.on && viewClub));
+    const why = !tierOk ? `Bundle ${num(g.tier)}` : 'Members only';
+    return `<div class="gift${open ? '' : ' locked'}"><span class="gi">${open ? 'Free' : LOCK + ' ' + why}</span><span>${esc(g.name)}</span><s>${fmt(num(g.value))}</s></div>`;
+  }).join('');
+  const perks = perksOf(c);
+  const club = c.on ? `<label class="club" for="pv-club"><input type="checkbox" id="pv-club"${viewClub ? ' checked' : ''}><span class="cn">${esc(c.name)}</span><span class="cp">${perks.map(esc).join(' · ')}</span><span class="ct">${num(c.trial) > 0 ? `${nf.format(num(c.trial))} days free, then ` : ''}${fmt(num(c.price))}/month. Cancel anytime.</span></label>` : '';
+  $('preview').innerHTML = `<p class="pv-name">${esc(p.name)}</p><div class="pv-price"><b>${fmt(r.price)}</b>${r.save > 0 ? `<s>${fmt(r.compare)}</s><span class="save">Save ${Math.round(r.save / r.compare * 100)}%</span>` : ''}</div>${tiers}${gifts ? `<div class="gifts"><p>Gifts with this bundle</p><div class="grow">${gifts}</div></div>` : ''}${club}${String(x.urgency || '').trim() ? `<p class="urg">${esc(x.urgency)}</p>` : ''}<button type="button" class="cta">Add to cart · ${fmt(r.price)}<small>${nf.format(num(x.guarantee))}-day money-back guarantee</small></button>${String(x.ship || '').trim() ? `<p class="pv-foot">${esc(x.ship)}</p>` : ''}`;
+}
+
+function econ(k) {
+  const c = state.club, m = state.model, r = k.rows[state.pick] || k.rows[0];
+  const top = Math.max(r.margin, k.perOrder, 0.01), w = v => Math.max(0, Math.min(100, v / top * 100)).toFixed(1);
+  const rows = k.rows.map(q => `<tr><td>${esc(q.t.deal)}</td><td>${q.units}</td><td>${fmt(q.price)}</td><td>${fmt(q.each)}</td><td>${fmt(q.cost)}</td><td class="${q.margin < 0 ? 'neg' : ''}">${fmt(q.margin)}</td></tr>`).join('');
+  $('econ').innerHTML = `<h3>What it makes</h3>${c.on ? `<div class="big">${cur0.format(k.net)}<span> a month from the membership, once it settles</span></div><p class="calc">${nf.format(num(m.orders))} orders a month × ${nf.format(num(m.optin))}% join × ${nf.format(num(m.months))} paid months ≈ ${nf.format(Math.round(k.members))} paying members at a time, each paying ${fmt(num(c.price))} less ${fmt(num(m.perkcost))} in perk costs.</p>` : '<p class="calc">The membership is off.</p>'}<div class="bars"><div class="bar"><span>Bundle margin</span><span><i style="width:${w(r.margin)}%"></i></span><b class="${r.margin < 0 ? 'neg' : ''}">${fmt(r.margin)}</b></div><div class="bar club"><span>Membership</span><span><i style="width:${w(k.perOrder)}%"></i></span><b>${fmt(k.perOrder)}</b></div></div><p class="calc">Profit per order, if every order is the pre-selected bundle (${esc(r.t.deal)}).</p><div class="scroll"><table><thead><tr><th>Bundle</th><th>Units</th><th>Price</th><th>Each</th><th>Cost</th><th>Margin</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note" style="margin-top:8px">Cost is units × unit cost, plus every gift unlocked at that bundle, plus shipping. The struck-through price counts every unit at the compare-at price, so that has to be a price we really charged.</p>`;
+}
+
+function live() { const k = calc(); preview(k); econ(k); }
+function refresh() {
+  const dirty = JSON.stringify(state) !== savedJSON;
+  $('save').disabled = !dirty; $('discard').disabled = !dirty; $('samplenote').hidden = !state.sample;
+  $('status').textContent = note || (dirty ? 'Unsaved changes.' : (artKnown && !art ? 'Saving isn’t available in this view.' : ''));
+}
+function say(t) { note = t; refresh(); }
+function draft() { try { localStorage.setItem(KEY, JSON.stringify({base:savedJSON, state})); } catch (e) {} }
+function build(s) { return '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + HEAD + '\n<style id="css">' + CSS + '</style>\n</head>\n<body>\n<main id="app">' + APP + '</main>\n<script type="application/json" id="state">' + JSON.stringify(s).replace(/</g, '\\u003c') + '<\/script>\n<script>' + JS + '<\/script>\n</body>\n</html>\n'; }
+function summary() {
+  const k = calc(), c = state.club, L = [`Offer: ${state.product.name}`];
+  k.rows.forEach(r => L.push(`- ${r.t.deal}${r.t.badge ? ` [${r.t.badge}]` : ''}: ${fmt(r.price)} for ${r.units} (${fmt(r.each)} each), margin ${fmt(r.margin)}${r.gifts.length ? `; gifts: ${r.gifts.map(g => g.name + (g.members ? ' (members only)' : '')).join(', ')}` : ''}`));
+  if (c.on) L.push(`Membership: ${c.name}, ${num(c.trial)} days free, then ${fmt(num(c.price))}/month. Perks: ${perksOf(c).join('; ')}`);
+  L.push(`Guarantee: ${num(state.extras.guarantee)} days`);
+  return L.join('\n');
+}
+
+function onEdit(e) {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  let v = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.dataset.n) v = num(v);
+  if (el.type === 'radio' && !el.checked) return;
+  if (get(k) === v) return; // a late 'change' after 'input' must not redraw the preview mid-click
+  set(k, v); if (k === 'pick') viewPick = v;
+  note = ''; live(); draft(); refresh();
+}
+$('editor').addEventListener('input', onEdit);
+$('editor').addEventListener('change', onEdit);
+$('editor').addEventListener('submit', e => e.preventDefault());
+$('editor').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'add') state.gifts.push({name:'New gift', value:10, cost:1, tier:2, members:false});
+  else state.gifts.splice(+b.dataset.i, 1);
+  note = ''; editor(); live(); draft(); refresh();
+});
+function pickTier(i, focus) { viewPick = i; live(); if (focus) $('preview').querySelector(`[data-pick="${i}"]`)?.focus(); }
+$('preview').addEventListener('click', e => { const t = e.target.closest('[data-pick]'); if (t) pickTier(+t.dataset.pick); });
+$('preview').addEventListener('keydown', e => {
+  const t = e.target.closest('[data-pick]'); if (!t) return;
+  const i = +t.dataset.pick, n = state.tiers.length;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTier(i, true); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pickTier((i + 1) % n, true); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pickTier((i + n - 1) % n, true); }
+});
+$('preview').addEventListener('change', e => { if (e.target.id === 'pv-club') { viewClub = e.target.checked; live(); $('pv-club')?.focus(); } });
+
+$('save').addEventListener('click', async () => {
+  if (!art) { say(artKnown ? 'Saving isn’t available in this view. Your edits stay in this browser.' : 'Still connecting. Try again in a moment.'); return; }
+  $('save').disabled = true; say('Saving…');
+  const next = clone(state); next.sample = false;
+  try { await art.publish(build(next)); try { localStorage.removeItem(KEY); } catch (e) {} say('Saved. Loading the new version…'); }
+  catch (e) {
+    const c = String((e && (e.code || e.message)) || e);
+    say(/conflict/i.test(c) ? 'Someone saved a newer version first. This view will reload to it.' : /not_granted|not_writer/i.test(c) ? 'You can view this board but not save it.' : 'Couldn’t save. Try again.');
+  }
+});
+$('discard').addEventListener('click', () => { state = clone(saved); viewPick = state.pick; try { localStorage.removeItem(KEY); } catch (e) {} note = ''; editor(); live(); refresh(); });
+$('sample').addEventListener('click', () => { state = clone(SAMPLE); viewPick = state.pick; note = 'Back to the sample. Save to keep it, or Discard changes to undo.'; editor(); live(); draft(); refresh(); });
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(summary()); say('Summary copied.'); } catch (e) { say('Copy isn’t allowed here.'); } });
+
+ledger(); editor(); live(); refresh();
+const waitClaude = () => new Promise(res => { if (window.claude && window.claude.use) return res(window.claude); let n = 0; const t = setInterval(() => { if ((window.claude && window.claude.use) || ++n > 40) { clearInterval(t); res(window.claude || null); } }, 250); });
+(async () => { try { const cl = await waitClaude(); art = cl && cl.use ? await cl.use('artifact') : null; } catch (e) { art = null; } artKnown = true; refresh(); })();
+}
+</script>
+</body>
+</html>
