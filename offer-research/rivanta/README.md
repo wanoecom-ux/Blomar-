@@ -22,7 +22,7 @@
 
 The compare-at is units × $69.99, so the free units are counted at full compare-at price.
 
-**Club checkbox** (a dashed box under the tiers, **unticked by default**):
+**Club checkbox** (a dashed box under the tiers, **unticked for direct visitors**; ad visitors get it pre-ticked, see below):
 > **Rivanta® Survival Club**
 > Lifetime Warranty • Free Returns • Exclusive Discounts • First Month Free then $14.95/month • Cancel Anytime
 
@@ -41,6 +41,21 @@ The compare-at is units × $69.99, so the free units are counted at full compare
 - The product description lists the perks: *Lifetime Warranty • Free Returns • Exclusive Discounts • Early Access to New Products*.
 - The bar has hidden pricing in its HTML ($0.00, ~~$14.95~~), but on the page only the subtitle shows the terms.
 
+## ⚠️ Visitors from ads see a different box
+
+A custom script on the page (separate from the Kaching app) checks the URL for paid-traffic tags (`utm_source` or `tw_source` = `facebook` / `google`). **Checked live on 7 Dec 2026:**
+
+| | Direct visitor | Visitor with `?utm_source=facebook` |
+|---|---|---|
+| Survival Club box | **Unticked** | **Already ticked**; the subscription line (selling plan `2966651036`) is already in the add-to-cart form |
+| Text under the box | "…First Month Free then **$14.95/month** • Cancel Anytime" | "…Exclusive Discounts • Early Access to New Products • Cancel Anytime". **The price is removed**, and "14.95" appears nowhere on the page |
+
+![Facebook-ad visitor](buybox-facebook-ad-visitor.png)
+
+The same script has a setting for the **Survival Seed Vault** product (a consumable at $39.99 on subscription vs $59.99 one-time). For ad visitors it **hides the subscription/one-time choice** and keeps the subscription ticked ("Ads always keep the subscription ticked"). If the visitor unticks it, the script ticks it back. I read this in the code but didn't load the seed page itself.
+
+**What this means:** much of Rivanta's monthly revenue probably comes from ad visitors who never saw the $14.95 price and never ticked the box themselves. **Don't copy this part.** A pre-ticked box plus hidden recurring terms is the exact pattern the FTC and state attorneys general pursue under ROSCA and auto-renewal laws. It also leads to chargebacks, payment-processor holds and ad-account bans. The legitimate version of the model is the one direct visitors see: unticked, with the price shown.
+
 ## The economics
 
 - **The bundle tiers raise order value and the club raises lifetime value.** Discounts and free units sell the box. The club sells a monthly charge on top.
@@ -53,7 +68,7 @@ The compare-at is units × $69.99, so the free units are counted at full compare
 - **The FAQ contradicts the offer.** It says *"for just $19.95, you can upgrade to our lifetime warranty"*, a one-time price, while the club charges $14.95 a month for the same headline perk.
 - **"Lifetime warranty" on a monthly plan raises a question:** does the warranty end when you cancel? If the page doesn't say, expect disputes and chargebacks.
 - **The perks overlap with what everyone gets.** Free returns and a 30-day guarantee are already promised to all buyers.
-- **Compliance.** Free-trial-to-paid conversions fall under ROSCA and US state auto-renewal laws (California's included): clear terms, express consent, and an easy way to cancel. Unticked-by-default, which Rivanta does, is the safer choice. Pre-ticking would raise both conversion and chargeback and legal risk.
+- **Compliance.** Free-trial-to-paid conversions fall under ROSCA and US state auto-renewal laws (California's included): clear terms, express consent, and an easy way to cancel. Unticked by default, with the price shown, is the safe version. Rivanta does this only for direct visitors. For ad traffic it pre-ticks the box and hides the price (see above).
 - **The urgency is generic.** "31 people are looking at this" and an all-day countdown are common filler.
 
 ## How it compares with Lymphoria
@@ -61,7 +76,7 @@ The compare-at is units × $69.99, so the free units are counted at full compare
 | | Lymphoria (consumable) | Rivanta (durable) |
 |---|---|---|
 | What recurs | The product itself (refills) | A membership (warranty, returns, discounts) |
-| Where it's offered | Subscription as the default purchase type | Opt-in checkbox under the tiers |
+| Where it's offered | Subscription as the default purchase type | Opt-in checkbox under the tiers (pre-ticked, with the price hidden, for ad traffic) |
 | Pull to subscribe | Gifts and the deeper discount **locked to subscribers** | First month free, plus perks |
 | Bundle deals | Better for subscribers | The same for everyone |
 
