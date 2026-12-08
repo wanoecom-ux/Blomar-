@@ -200,11 +200,11 @@ Captured **8 Dec 2026** on each brand's live product page, at phone size (390 px
 **1. A gift tracker under the pack tiers (Calming Co. + Javvy).**
 Show every gift as a tile with its value struck through ("FREE ~~$12~~"). Locked gifts are greyed with a padlock and the pack that unlocks them ("6-PACK", "10-PACK"), plus a line that updates with the selection: *"Add 2 more bulbs to unlock the free [gift]."* This turns "gifts per pack" into something people can see at a glance, and pushes them toward the 6 and 10 packs.
 
-**2. Pack first, then a colour for each bulb (Shellblaster + Truvani).**
-Keep colour simple: two big tiles, **Warm Yellow** and **White Light** (Native-style, each tinted its own colour), and all bulbs in the pack follow that choice. Under them, a small **"Mix colours"** link opens a − / + stepper for each colour, and the two counts must add up to the pack size ("4 bulbs: 2 Warm Yellow · 2 White"). Most people choose once; people who want a mix can still have it.
+**2. One colour choice for the whole pack (Native + Feel Goods).**
+Keep colour simple: two big tiles, **Warm Yellow** and **White Light**, each tinted its own colour, and every bulb in the pack follows that choice. *(Updated 8 Dec: this used to suggest a "Mix colours" option, which is now dropped because there's no mixed pack.)*
 
-**3. Name the packs by the home, and show the price per bulb (Rivanta + Grüns + First Day).**
-"4 bulbs — **Kitchen + bedrooms**" · "6 bulbs — **Whole floor** (Most popular)" · "10 bulbs — **Whole home** (Best value)". Put the per-bulb price on each tier (e.g. "$7.99 per bulb") so the bigger pack is visibly cheaper per bulb.
+**3. Show the price per bulb on each pack (Calming Co. + Feel Goods + Huel).**
+Put the per-bulb price on each pack (e.g. "$7.99 per bulb") so the bigger pack is visibly cheaper per bulb. *(Updated 8 Dec: this used to suggest room labels such as "Kitchen + bedrooms" on each pack. You removed lines like that from v4, so they're left out here.)*
 
 **4. Ready Club as an honest choice, with the price written on it (Blunt Cases + Rivanta, done properly).**
 This fits the side-by-side **One-time | Ready Club** layout from your mock-ups. Keep One-time picked by default, and write the price on the Club option itself: *"Ready Club — first month free, then $14.95/mo."* Under that, the perks in plain words: future bulb replacements · daily SMS disaster alerts · same-day plans · cancel anytime. While One-time is picked, show the Club perks greyed or struck through (Shellblaster's unticked look). When Ready Club is picked, they light up. Optionally add Blunt Cases' pill under the main price ("Club members save $Y"). Never start with the Club picked and never move its price into a pop-up: that's what Shellblaster does today and what Rivanta does for ad visitors, and it's where the complaints and chargeback risk come from.
