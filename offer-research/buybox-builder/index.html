@@ -80,10 +80,10 @@ button.row:active,.rowmain:active{background:var(--press)}
 .cdot::-webkit-color-swatch-wrapper{padding:0}
 .cdot::-webkit-color-swatch{border:.5px solid var(--sep);border-radius:50%}
 .cdot::-moz-color-swatch{border:.5px solid var(--sep);border-radius:50%}
-.tgl{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:99px;background:var(--fil);position:relative;cursor:pointer;transition:background .2s;margin:0}
-.tgl::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
-.tgl:checked{background:var(--green)}
-.tgl:checked::after{transform:translateX(20px)}
+.iosw{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:99px;background:var(--fil);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.iosw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
+.iosw:checked{background:var(--green)}
+.iosw:checked::after{transform:translateX(20px)}
 .row input[type=range]{width:100%;accent-color:var(--blue);margin:6px 0 2px}
 .ti{flex:none;width:29px;height:29px;border-radius:7px;display:grid;place-items:center;color:#fff}
 .rt2{flex:1;min-width:0;display:grid}
@@ -112,7 +112,7 @@ body.dragging{cursor:grabbing;user-select:none}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:light-dark(#1c1c1ee6,#f2f2f7e6);color:light-dark(#fff,#000);backdrop-filter:blur(20px);padding:10px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99;max-width:90vw;font-size:14px;text-align:center}
 .toast.on{opacity:1}
 @media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}.menu{position:static;height:auto;border-left:0;border-top:.5px solid var(--sep)}#pg{overflow:visible}.nav{position:sticky;top:52px}}
-@media(prefers-reduced-motion:reduce){.page{animation:none}.toast,.tgl,.tgl::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}.toast,.iosw,.iosw::after{transition:none}}
 
 /* the buy box itself */
 .ph{position:relative;width:var(--w);padding:8px 16px 30px;background:#fff;color:var(--k);font-size:var(--fs);line-height:1.4}
@@ -364,6 +364,8 @@ const PRESETS={
  club:{name:'Live page + Blomar Club (your canvas)',sub:'Gift tiles with value tags and the Blomar Club tick box',build:()=>({tok:tok(),st:{tier:1,plan:'one',sw:0,club:false},blocks:[mk('swatches'),mk('tiers',{giftsIn:false,items:TIERS().map(t=>({...t,extra:''}))}),mk('gifts',{items:GIFTS().slice(0,3)}),mk('club'),mk('text'),mk('cta')]})},
  live:{name:'Live page today',sub:'What shoppers see on blomar.store now',build:()=>({tok:tok(),st:{tier:1,plan:'one',sw:0,club:false},blocks:[mk('header'),mk('features'),mk('urgency',{title:'HALLOWEEN SALE: FINAL HOURS',text:'Spooky season savings end soon. Grab yours before they’re gone.',pct:98}),mk('swatches'),mk('tiers',{giftsIn:false,items:TIERS().map(t=>({...t,extra:''}))}),mk('gifts',{items:GIFTS().slice(0,3)}),mk('text'),mk('cta'),mk('guarantee'),mk('trust')]})},
  subonly:{name:'Subscription only (Lymphoria-style)',sub:'No one-time option; gifts unlock by pack',build:()=>({tok:tok({mode:'sub'}),st:{tier:1,plan:'sub',sw:0,club:false},blocks:[mk('swatches'),mk('tiers'),mk('gifts',{style:'panel',items:GIFTS().map(g=>({...g,subOnly:false}))}),mk('delivery'),mk('cta',{total:true,subNote:'Refills ship every 90 days | Cancel anytime'})]})},
+ rows:{name:'Stacked plan rows (Grüns-style)',sub:'Packs, then one-time and subscribe as rows with the renewal price spelled out',build:()=>({tok:tok(),st:{tier:1,plan:'one',sw:0,club:false},blocks:[mk('header'),mk('swatches'),mk('tiers',{giftsIn:false,items:TIERS().map(t=>({...t,extra:''}))}),mk('plan',{style:'rows',saveTag:true,onePerks:[{t:'No free gifts',ok:false},{t:'No subscriber price',ok:false}],subPerks:[{t:'Save {save} on this order',ok:true},{t:'Free gifts with every pack',ok:true},{t:'Renews at the same price every 90 days',ok:true},{t:'Skip or cancel anytime online',ok:true}]}),mk('delivery'),mk('cta',{subNote:'Renews every 90 days at the price shown. Cancel anytime.'}),mk('guarantee')]})},
+ locked:{name:'Switch with gifts locked for one-time (Ka\'Chava-style)',sub:'A one-time / subscribe switch; gift tiles show a padlock until subscribe is picked',build:()=>({tok:tok(),st:{tier:1,plan:'one',sw:0,club:false},blocks:[mk('header'),mk('tiers',{giftsIn:false,items:TIERS().map(t=>({...t,extra:''}))}),mk('plan',{style:'toggle'}),mk('gifts',{items:GIFTS().map(g=>({...g,subOnly:true}))}),mk('cta',{total:true,subNote:'Renews every 90 days at the price shown. Cancel anytime.'}),mk('trust')]})},
  blank:{name:'Blank box',sub:'Start from nothing',build:()=>({tok:tok(),st:{tier:0,plan:'one',sw:0,club:false},blocks:[]})}
 };
 const fresh=k=>{const p=PRESETS[k].build();return norm({id:uid(),name:PRESETS[k].name,...p})};
@@ -398,7 +400,7 @@ const roFit=new ResizeObserver(fit);roFit.observe(fitEl);roFit.observe(dev);
 const tgt=tg=>tg==='box'?box:byId(tg);
 function seg(path,tg,op,v){return `<div class="segc" role="group" data-seg="${esc(path)}" data-tg="${esc(tg)}">${op.map(([k,t])=>`<button type="button" data-v="${esc(k)}"${typeof k==='number'?' data-num="1"':''} class="${String(k)===String(v)?'on':''}">${esc(t)}</button>`).join('')}</div>`}
 function row(f,v,path,tg){const [,lab,ty='text',op]=f;const id='f-'+String(tg).replace(/\W/g,'')+'-'+path.replace(/\W/g,'-');const a=`data-p="${esc(path)}" data-tg="${esc(tg)}"`;
- if(ty==='check')return `<label class="row" for="${id}"><span class="lb">${esc(lab)}</span><input type="checkbox" role="switch" class="tgl" id="${id}" ${a}${v?' checked':''}></label>`;
+ if(ty==='check')return `<label class="row" for="${id}"><span class="lb">${esc(lab)}</span><input type="checkbox" role="switch" class="iosw" id="${id}" ${a}${v?' checked':''}></label>`;
  if(ty==='area')return `<div class="row col"><label class="lb" for="${id}">${esc(lab)}</label><textarea id="${id}" ${a} rows="3">${esc(v)}</textarea></div>`;
  if(ty==='num')return `<label class="row" for="${id}"><span class="lb">${esc(lab)}</span><input class="numi" id="${id}" ${a} data-t="num" type="number" step="any" inputmode="decimal" value="${esc(v)}"></label>`;
  if(ty==='color')return `<div class="row"><label class="lb" for="${id}">${esc(lab)}</label><input class="hex" id="${id}" ${a} value="${esc(v)}" spellcheck="false" autocomplete="off"><input type="color" class="cdot" aria-label="${esc(lab)} picker" ${a} value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#cccccc'}"></div>`;
