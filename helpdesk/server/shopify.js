@@ -1,18 +1,45 @@
-// Shopify Admin GraphQL. Connects with a custom app's Admin API access token
-// (Shopify admin → Settings → Apps → Develop apps). Reads orders/customers/policies and
-// performs the order actions the approval policy allows.
+// Shopify Admin GraphQL. Reads orders/customers/policies and performs the order actions
+// the approval policy allows.
+// Connects with a Dev Dashboard app installed on the store (SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET,
+// client credentials grant: tokens last 24 hours and are renewed here), or with an existing
+// admin-created app's token (SHOPIFY_ADMIN_TOKEN).
 const API_VERSION = process.env.SHOPIFY_API_VERSION || '2026-10';
+const shop = () => process.env.SHOPIFY_STORE_DOMAIN;
 
-export function shopifyConfigured() { return Boolean(process.env.SHOPIFY_STORE_DOMAIN && process.env.SHOPIFY_ADMIN_TOKEN); }
+export function shopifyConfigured() {
+  return Boolean(shop() && (process.env.SHOPIFY_ADMIN_TOKEN || (process.env.SHOPIFY_CLIENT_ID && process.env.SHOPIFY_CLIENT_SECRET)));
+}
+
+let cached = null; // { token, expiresAt }
+async function accessToken() {
+  if (process.env.SHOPIFY_ADMIN_TOKEN) return process.env.SHOPIFY_ADMIN_TOKEN;
+  if (cached && cached.expiresAt > Date.now() + 5 * 60 * 1000) return cached.token;
+  const res = await fetch(`https://${shop()}/admin/oauth/access_token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: process.env.SHOPIFY_CLIENT_ID, client_secret: process.env.SHOPIFY_CLIENT_SECRET }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.access_token) throw new Error(`Shopify sign-in failed (${res.status}): ${json.error_description || json.error || 'check the client ID, secret and that the app is installed on the store'}`);
+  cached = { token: json.access_token, expiresAt: Date.now() + (json.expires_in || 3600) * 1000 };
+  return cached.token;
+}
 
 export async function gql(query, variables = {}) {
   if (!shopifyConfigured()) throw new Error('Shopify is not connected');
-  const res = await fetch(`https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/api/${API_VERSION}/graphql.json`, {
+  let res = await post(query, variables);
+  if (res.status === 401 && !process.env.SHOPIFY_ADMIN_TOKEN) { cached = null; res = await post(query, variables); } // token revoked early
+  return parse(res);
+}
+async function post(query, variables) {
+  return fetch(`https://${shop()}/admin/api/${API_VERSION}/graphql.json`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': process.env.SHOPIFY_ADMIN_TOKEN },
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': await accessToken() },
     body: JSON.stringify({ query, variables }),
   });
-  const json = await res.json();
+}
+async function parse(res) {
+  const json = await res.json().catch(() => ({}));
   if (!res.ok || json.errors) throw new Error(`Shopify: ${JSON.stringify(json.errors || json).slice(0, 300)}`);
   return json.data;
 }

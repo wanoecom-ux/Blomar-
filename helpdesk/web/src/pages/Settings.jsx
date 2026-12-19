@@ -62,9 +62,10 @@ export default function Settings() {
       <Section id="shopify" title="Shopify store">
         <p><Status ok={I.shopify.configured}>{I.shopify.configured ? `Connected: ${I.shopify.store}` : 'Not connected'}</Status> {I.shopify.configured && <button className="btn" onClick={() => post('/api/integrations/shopify/test').then(r => toast(`Shopify OK: ${r.name}`), x => toast(x.message))}>Test connection</button>}</p>
         {!I.shopify.configured && <ol className="muted" style={{ paddingLeft: 18 }}>
-          <li>In Shopify admin go to <b>Settings → Apps → Develop apps → Create an app</b> (name it "Blomar Desk").</li>
-          <li>Admin API scopes: read_orders, write_orders, read_customers, write_customers, read_products, write_discounts, write_draft_orders, read_legal_policies, write_order_edits, read_returns, write_returns.</li>
-          <li>Install the app, copy the <b>Admin API access token</b>, and set <code>SHOPIFY_STORE_DOMAIN</code> and <code>SHOPIFY_ADMIN_TOKEN</code> on the server, then restart it.</li></ol>}
+          <li>In Shopify admin click your store name → <b>View Dev Dashboard</b> (or Settings → Apps → Develop apps → <b>Build apps in Dev Dashboard</b>), then <b>Create app</b> and name it "Blomar Desk".</li>
+          <li>On the app's version, select these Admin API scopes and release it: read_orders, write_orders, read_customers, write_customers, read_products, write_discounts, read_draft_orders, write_draft_orders, read_legal_policies, write_order_edits, read_returns, write_returns.</li>
+          <li><b>Install</b> the app on your store.</li>
+          <li>In the app's <b>Settings</b>, copy the <b>Client ID</b> and <b>Client secret</b>, set <code>SHOPIFY_CLIENT_ID</code>, <code>SHOPIFY_CLIENT_SECRET</code> and <code>SHOPIFY_STORE_DOMAIN</code> on the server, then restart it.</li></ol>}
       </Section>
       <Section id="gmail" title="Support email (Gmail)">
         <p><Status ok={I.gmail.connected} warn={I.gmail.configured && !I.gmail.connected}>{I.gmail.connected ? `Connected: ${I.gmail.address}` : I.gmail.configured ? 'Ready to connect' : 'Google sign-in not set up'}</Status>

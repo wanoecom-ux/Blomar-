@@ -35,7 +35,7 @@ Copy `.env.example` to `.env` (or set the variables on your host), then restart.
 | What | How |
 |---|---|
 | Claude | Create an API key at console.anthropic.com and set `ANTHROPIC_API_KEY`. |
-| Shopify | Shopify admin → Settings → Apps → Develop apps → create "Blomar Desk", give it the scopes listed in Settings, install, and set `SHOPIFY_ADMIN_TOKEN`. |
+| Shopify | Shopify admin → your store name → View Dev Dashboard → create "Blomar Desk", select the scopes listed in Settings on its version, install it on the store, and set `SHOPIFY_CLIENT_ID` and `SHOPIFY_CLIENT_SECRET` from the app's Settings. The server swaps them for a 24-hour token and renews it itself. |
 | Gmail | Google Cloud → enable the Gmail API → OAuth client (Web application) with redirect `APP_URL/oauth/gmail/callback`; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then click **Connect Gmail** in Settings. |
 | Chat widget | Settings → Live chat: paste the script tag into `layout/theme.liquid` before `</body>`. |
 | Go live | Set `ADMIN_PASSWORD`, then turn off **Sandbox mode** in Settings → Approval rules. |
