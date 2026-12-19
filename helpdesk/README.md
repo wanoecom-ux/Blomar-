@@ -1,0 +1,45 @@
+# Blomar Desk
+
+An AI helpdesk for the Blomar Shopify store, modelled on Aigento's layout: one inbox for email and live chat, each ticket matched to its Shopify order, AI-drafted replies, and order actions that wait for your approval.
+
+## What it does
+
+- **Inbox** with shared views (All, My tickets, Following, Unassigned, New & Open, Snoozed, Closed, Spam), private saved views, search, filters, bulk actions and a setup checklist.
+- **Tickets** show the conversation, the matched Shopify order (status, tracking, items, address) and the customer's other orders. Reply, add internal notes, assign, follow, snooze, tag, close.
+- **AI (Claude)** sorts each new message (category, mood, language), drafts a reply grounded in your knowledge base and the order, and proposes order actions.
+- **Review Queue** (Replies / Actions / Notices): approve, edit or reject anything the AI drafted or wants to do.
+- **Order actions** from inside a ticket: refund, partial refund, cancel, change address, free replacement, discount code, order note and tag.
+- **Approval rules**: per action "wait for my approval" or "do it automatically", a per-ticket refund cap, and **sandbox mode** (on by default) that records everything but sends no email and changes nothing in Shopify.
+- **Knowledge base**: imports your Shopify policies, plus your own articles; shows questions customers ask that have no article.
+- **Automations**: if category/channel/mood/subject matches, add a tag, assign or set a status.
+- **Live chat widget** for the storefront; simple questions can be answered by the AI straight away.
+- **Gmail**: sign in with Google; new mail is imported every 2 minutes and replies go out in the same thread.
+- **Customers**, team list, demo tickets, "Run a simulation", and full data export.
+
+## Run it locally
+
+```bash
+cd helpdesk
+npm install
+npm run build        # builds the web app into dist/
+npm start            # http://localhost:3000
+npm test             # pipeline tests (no network needed)
+```
+
+Without any keys it runs in demo mode: rules instead of AI, no Shopify, no Gmail.
+
+## Connect it
+
+Copy `.env.example` to `.env` (or set the variables on your host), then restart.
+
+| What | How |
+|---|---|
+| Claude | Create an API key at console.anthropic.com and set `ANTHROPIC_API_KEY`. |
+| Shopify | Shopify admin → Settings → Apps → Develop apps → create "Blomar Desk", give it the scopes listed in Settings, install, and set `SHOPIFY_ADMIN_TOKEN`. |
+| Gmail | Google Cloud → enable the Gmail API → OAuth client (Web application) with redirect `APP_URL/oauth/gmail/callback`; set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then click **Connect Gmail** in Settings. |
+| Chat widget | Settings → Live chat: paste the script tag into `layout/theme.liquid` before `</body>`. |
+| Go live | Set `ADMIN_PASSWORD`, then turn off **Sandbox mode** in Settings → Approval rules. |
+
+## Hosting
+
+It is one Node process with a SQLite file, so any host that runs Node 22 with a persistent disk works (Fly.io, Render, Railway, a small VPS): `npm install && npm run build && npm start`, with the variables above and `DB_FILE` on the persistent disk. Set `ADMIN_PASSWORD` before putting it online.
