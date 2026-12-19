@@ -1,0 +1,39 @@
+# Render Blueprint for Blomar Desk (the helpdesk app in helpdesk/).
+# Render → New → Blueprint → pick this repo and branch → fill in the secrets it asks for → Deploy.
+services:
+  - type: web
+    name: blomar-desk
+    runtime: node
+    rootDir: helpdesk
+    plan: 0.5c-512mb            # cheapest paid plan; the free plan can't keep a disk
+    region: oregon
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/me
+    autoDeployTrigger: commit
+    disk:
+      name: blomar-desk-data
+      mountPath: /var/data       # the database lives here and survives deploys
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: DB_FILE
+        value: /var/data/desk.db
+      - key: SHOPIFY_STORE_DOMAIN
+        value: 1yygu1-d4.myshopify.com
+      - key: SESSION_SECRET
+        generateValue: true
+      # Asked for when you create the Blueprint (never stored in the repo):
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SHOPIFY_CLIENT_ID
+        sync: false
+      - key: SHOPIFY_CLIENT_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

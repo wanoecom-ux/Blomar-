@@ -40,6 +40,13 @@ Copy `.env.example` to `.env` (or set the variables on your host), then restart.
 | Chat widget | Settings → Live chat: paste the script tag into `layout/theme.liquid` before `</body>`. |
 | Go live | Set `ADMIN_PASSWORD`, then turn off **Sandbox mode** in Settings → Approval rules. |
 
-## Hosting
+## Hosting on Render
 
-It is one Node process with a SQLite file, so any host that runs Node 22 with a persistent disk works (Fly.io, Render, Railway, a small VPS): `npm install && npm run build && npm start`, with the variables above and `DB_FILE` on the persistent disk. Set `ADMIN_PASSWORD` before putting it online.
+The repo root has a `render.yaml` Blueprint: one web service on the cheapest paid plan with a 1 GB disk for the database (about US$7/month + US$0.25/month).
+
+1. Sign up at render.com with GitHub and give it access to this repository.
+2. Render Dashboard → **New → Blueprint** → **Connect** this repo → choose the branch that has `render.yaml`.
+3. Fill in the secrets it asks for (`ADMIN_PASSWORD` is required; the others can stay empty and be added later under the service's **Environment** tab).
+4. **Deploy Blueprint**. The app is then at `https://blomar-desk.onrender.com` (or similar). Render passes that address to the app automatically.
+
+Redeploys take the app offline for a few seconds (a disk prevents zero-downtime deploys). Render snapshots the disk daily and keeps 7 days.

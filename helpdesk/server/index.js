@@ -13,6 +13,12 @@ import { approveItem, rejectItem, sendOutbound, describeAction } from './actions
 import { ingest, processTicket, ticketDetail, seedDemos, removeDemos, simulateAutomations } from './tickets.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+process.env.APP_URL ||= process.env.RENDER_EXTERNAL_URL || '';
+const HOSTED = Boolean(process.env.RENDER || process.env.NODE_ENV === 'production');
+if (HOSTED && !process.env.ADMIN_PASSWORD && process.env.NODE_ENV !== 'test') {
+  console.error('ADMIN_PASSWORD is not set. Refusing to start online without a password.');
+  process.exit(1);
+}
 const app = express();
 app.use(express.json({ limit: '1mb' }));
 
