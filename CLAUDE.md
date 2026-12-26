@@ -10,6 +10,16 @@ Store: blomar.store (`1yygu1-d4.myshopify.com`), edited through the Shopify MCP 
 - Keep Elixir's own files as shipped. If a custom file is ever unavoidable, prefix it (`kv-*`), scope its CSS under `.kv`, use px (Elixir sets `html { font-size: 62.5% }`), and keep schema `name` at 25 characters or fewer.
 - The MCP connector cannot delete theme files (`themeFilesDelete` is blocked). To retire a custom section, remove its `presets` so it no longer appears in "Add section".
 
+## Always show the page we are editing in the right-hand panel (user, 2026-12-26)
+
+- User: "always display whatever we are editing on the right hand panel". After EVERY change to a page (and whenever we start on one), without being asked:
+  1. Run `tools/side-panel/panel.sh <theme id> <page path> <scratchpad>/panel/blomar-<page>.html "<title>"` (about 26 s; e.g. `201095119031 /products/blomar-lifebulbs`). It photographs the draft on desktop + phone and adds the carousel pictures.
+  2. Send that file with `SendUserFile`, `display: "render"`: it opens in the side panel.
+  3. Give the real Shopify preview link in the message too (`https://blomar.store<path>?preview_theme_id=<theme id>`).
+- Default page = the product page `/products/blomar-lifebulbs`, unless we are editing another one.
+- Keep the file under about 700 KB (the panel only loads the first part of big files; a 4 MB one was blank).
+- Claude cannot open the panel's Browser tab (no tool for it in cloud sessions), and Shopify blocks framing (`X-Frame-Options: DENY`), so the real page can only be opened there by the user: Shift+Cmd+B, paste the link. If browser tools (`Claude_Browser`) ever show up, use them to open the real page instead.
+
 ## Reference
 
 - `Copy of elixir-1-6-2-no-license` (`gid://shopify/OnlineStoreTheme/199167213751`): Was live 2026-11-01 to 2026-11-02; now UNPUBLISHED (replaced by 199233372343). Always check `role` right before writing. One-product Blomar LifeBulbs store. Homepage (`index.json`) and `product.json` use Elixir Product Details with the `kv_*` buy-box blocks plus the `kv-*` page sections (a layout recreation of the VigorNatura kids page, user asked for it explicitly). Homepage sets `current_product: blomar-lifebulbs`. Fonts Montserrat 800 / Poppins, Blomar wordmark logo.
