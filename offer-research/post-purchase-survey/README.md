@@ -34,6 +34,11 @@ to email, so they are the faster way to reach 50 answers.
   Meta data were 55 or over.
 - **Skipping question 4:** Zigpoll has both "show" and "hide" logic. The steps use "show", for every
   answer to question 3 except the first, which is how its docs build branches.
+- **Progress:** each question starts with a line such as "🎁 Question 3 of 7". It is plain text, because
+  Shopify blocks custom styling on the Thank you page. People who skip question 4 go from 3 to 5.
+- **Subtitle under "Thank you, [name]!":** Shopify has no field for one. The nearest editable text is the
+  second line of the "Your order is confirmed" box (theme content key
+  `shopify.checkout.thank_you.thank_you_confirmed_with_email_description.single_store`).
 - **Button colour:** the PDF sets it in Zigpoll. Zigpoll's docs say Thank you page blocks take their
   colours from Shopify's checkout branding, so `#F76600` only applies to the link version.
 
