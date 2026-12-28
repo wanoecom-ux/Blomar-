@@ -15,7 +15,8 @@ It names no author.
 | | New buyers | Past buyers |
 |---|---|---|
 | Where | Zigpoll block on the Shopify Thank you page | Zigpoll link in an email |
-| Offer | One order refunded in full every month | Three orders refunded in full, once |
+| Offer | 5 raffle tickets to win 6 free bulbs, in the subtitle above the survey | Three orders refunded in full, once |
+| First screen | Question 1 (the user had the refund offer box taken out on 28 Dec 2026) | Offer screen |
 | Question 5 | What they hope the bulbs will do | What happened if they've had an outage |
 | Extra screen | None | Email address, to contact the people selected |
 
@@ -26,7 +27,7 @@ to email, so they are the faster way to reach 50 answers.
 
 ## What differs from the PDF
 
-- **Refunds:** 1 a month and 3 for past buyers, not 15. LifeBulbs orders average about A$95
+- **Refunds:** 3 for past buyers, not 15, and none for new buyers. LifeBulbs orders average about A$95
   (A$16,039 over 169 orders), so 15 refunds would cost about A$1,425.
 - **Question 3** asks what they relied on *most* in past outages, so question 4 ("What did you
   think of it?") is about one thing.
@@ -46,8 +47,8 @@ to email, so they are the faster way to reach 50 answers.
 
 ## Before it goes live
 
-- The subtitle offers a raffle for 6 free bulbs, but the offer and thank you screens still offer a full
-  refund for the best answers. Pick one and make all three match.
+- New buyers are offered a raffle and past buyers a refund. The new buyers' last screen says "If you're
+  selected, we'll email you", which doesn't mention the raffle by name.
 - Everyone who sees the raffle has just bought. A prize draw that needs a purchase can count as an illegal
   lottery in the US and Canada, so it needs a free way to enter and written rules. Get this checked.
 - Zigpoll was installed on 28 Dec 2026. Its free plan covers 50 responses (one per person) and 100

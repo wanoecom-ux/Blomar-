@@ -36,7 +36,7 @@ main{display:grid;gap:32px;padding-block:28px 40px}
 .gift{font-size:15px;font-weight:600;color:#5a5a5a;margin-bottom:6px;white-space:pre-wrap}
 .sv h3{margin:0 0 6px;font-size:19px;line-height:1.3;white-space:pre-wrap}
 .sv p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#5a5a5a;white-space:pre-wrap}
-.red h3,.red p{color:#c70a0a}.red p{font-size:16px}
+
 .op{display:block;width:100%;text-align:left;border:1.5px solid #cfcfcf;margin-bottom:8px;font-weight:500;font-size:16px;color:#1c1c1c;background:#fff}
 .op:hover,.op.on{border-color:var(--hot);background:#fef5e4}
 .sv textarea,.sv input{width:100%;font:16px/1.45 Poppins,sans-serif;border:1.5px solid #bdbdbd;border-radius:10px;padding:10px;background:#fff;color:#1c1c1c;margin-bottom:10px}
@@ -83,14 +83,13 @@ code{font:14px/1.5 ui-monospace,monospace;background:var(--card);border:1px soli
 <ol>
 <li>Zigpoll is already installed. Open it from Apps in Shopify, and leave any template surveys it made hidden.</li>
 <li>Make a new survey and add the screens in the order above. The Zigpoll question type is written next to each one. Type the 🎁 line on its own line above the question, and in Settings → Design set <b>Progress Indicator</b> to <b>None</b> so the count doesn't show twice.</li>
-<li>On the offer screen, turn <b>Hide title</b> on and put all of its text in <b>Fine print</b>. Leave Fine print empty on every other screen, or that text turns big and red too.</li>
 <li>On question 4, click <b>Add Presentation Logic</b> and choose <b>show</b>. Add one condition for each answer to question 3 except the first, and join them with <b>or</b>.</li>
 <li>In survey settings, set Delivery to <b>Page Embed</b> on <b>Thank You &amp; Order Status</b>, and target all customers at 100%. Turn on Hide back button, Advance automatically and email notifications. Turn <b>Allow resubmissions off</b>.</li>
-<li>In <a href="https://admin.shopify.com/store/1yygu1-d4/settings/checkout">Shopify checkout settings</a>, click Customize and switch to the <b>Thank you</b> page. Add the Zigpoll block directly under Confirmation, set Fine Print Size to <b>Large</b> and Colour to <b>Critical</b>, then save. The button colour here comes from your Shopify checkout branding, not from Zigpoll.</li>
+<li>In <a href="https://admin.shopify.com/store/1yygu1-d4/settings/checkout">Shopify checkout settings</a>, click Customize and switch to the <b>Thank you</b> page. Add the Zigpoll block directly under Confirmation, then save. The button colour here comes from your Shopify checkout branding, not from Zigpoll.</li>
 <li>Set the survey Live, test it with Zigpoll's preview, then clear the preview answers.</li>
 <li>For the subtitle, install Shopify's free <a href="https://apps.shopify.com/checkout-blocks">Checkout Blocks</a> app. Create a <b>Dynamic content</b> block with a text item for the subtitle and an image item for the raffle tickets, then set it to <b>Active</b>. In the same Thank you page editor, drag it directly under Confirmation, with the Zigpoll block below it. Take it off if you ever turn the survey off.</li>
 </ol>
-<p class="note">The offer promises one full refund every month. Only switch it on if you'll pick someone each month, and check the competition rules where you sell.</p></section>
+<p class="note">The raffle needs a free way to enter and written rules, because everyone who sees it has just bought. Get that checked for the US and Canada before you switch it on.</p></section>
 <section data-for="past" hidden><h2>Send it to past buyers</h2>
 <ol>
 <li>In Zigpoll, duplicate the Thank you page survey and swap in the wording above. Add the <b>Email Capture</b> screen, because answers from a link may not show who sent them.</li>
@@ -104,7 +103,7 @@ code{font:14px/1.5 ui-monospace,monospace;background:var(--card);border:1px soli
 <li>Log each answer in a sheet: who it's for, what set it off, what they used before, what went wrong with it, what they hope for, what nearly stopped them, age.</li>
 <li>Keep their exact phrases in one column. Those are your hooks and headlines.</li>
 <li>Look for patterns after 50 answers. Below that, read them for language and don't trust the percentages.</li>
-<li>To quote someone as a review, ask them first and say they were in with a chance of a refund.</li>
+<li>To quote someone as a review, ask them first and say they were in with a chance of a prize.</li>
 </ol></section>
 </div>
 <script>
@@ -116,7 +115,6 @@ const think={id:'q4',name:'Question 4',type:'Long Answer, optional',kind:'type',
 const stop={id:'q6',name:'Question 6',type:'Single Choice, Write-in Answer on',kind:'tap',write:1,t:'Did anything almost stop you buying?',o:"Nothing\nNot sure they'd fit my lamps\nNot sure they'd work\nThe price\nNever heard of Blomar\nDelivery time\nSomething else",why:'What your product page and ads still need to answer.'};
 const age={id:'q7',name:'Question 7',type:'Single Choice',kind:'tap',t:'How old are you?',o:'Under 45\n45 to 54\n55 to 64\n65 to 74\n75 or over\nPrefer not to say',why:'Most of your buyers are 55 or over, so the older ages are split finer.'};
 const S={new:[
-{id:'offer',name:'Offer screen',type:'Text & Image, text in Fine print',kind:'intro',t:'We refund one order in full every month',h:"Want it to be yours? Tell us why you bought, in a few quick questions.\n\nWe choose the most honest, detailed answers, good or bad. If you're selected, we'll email you.",b:'Start'},
 who,
 {id:'q2',name:'Question 2',type:'Long Answer, required',kind:'type',t:'What made you buy LifeBulbs today? Tell us in your own words, and how you feel about it.',h:'e.g. "I bought these because..." Tap the microphone on your keyboard to say it instead.',why:'Your angles and hooks, in their words. The most valuable answer here.'},
 used,think,
@@ -144,7 +142,7 @@ function phone(){
  if(s.kind==='tap'){const o=lines(s);b=o.map((x,n)=>`<button class="op${a===x?' on':''}" data-op="${n}">${esc(x)}</button>`).join('');if(s.write&&o.length&&a===o[o.length-1])b+=`<input id="wr" aria-label="Your answer" placeholder="Type your answer"><button class="go" data-go>Next</button>`}
  if(s.kind==='type')b=`<textarea id="ty" aria-label="Your answer">${esc(a)}</textarea><button class="go" data-go ${a||s.opt?'':'disabled'}>Next</button>`;
  if(s.kind==='email')b=`<input id="ty" type="email" aria-label="Email" placeholder="you@example.com" value="${esc(a)}"><button class="go" data-go ${a?'':'disabled'}>Finish</button>`;
- const box=`<div class="sv${s.kind==='intro'&&v==='new'?' red':''}">${s.p?`<div class="gift">${esc(s.p)}</div>`:''}<h3>${esc(s.t)}</h3>${s.h?`<p>${esc(s.h)}</p>`:''}${b}</div>`;
+ const box=`<div class="sv">${s.p?`<div class="gift">${esc(s.p)}</div>`:''}<h3>${esc(s.t)}</h3>${s.h?`<p>${esc(s.h)}</p>`:''}${b}</div>`;
  $('scr').innerHTML=v==='new'?`<div class="ty"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="#2b52cc" stroke-width="2" aria-hidden="true"><circle cx="21" cy="21" r="20"/><path d="M13 21.5l5.5 5.5L29 16"/></svg><div>Confirmation #ZP7K2M9QX<b>Thank you, Margaret!</b></div></div>${cur(C).h?`<p class="sub">${esc(cur(C).h)}</p>`:''}<img class="tix" src="raffle-tickets.webp" alt="Five gold Blomar raffle tickets">${box}<div class="conf"><b>Your order is confirmed</b>You'll receive a confirmation email soon</div><div class="ord"><img src="bulbs.webp" alt="LifeBulbs 6 Pack"><span>Blomar LifeBulbs<br>Warm Yellow / 6 Pack<br>Sample order</span></div>`:box;
  $('scr').scrollTop=0;$('pos').textContent=(i+1)+' of '+L.length;
  document.querySelectorAll('.q').forEach(q=>q.classList.toggle('cur',q.dataset.id===s.id));
