@@ -4,7 +4,8 @@ A seven-question survey that asks LifeBulbs buyers why they bought, in their own
 The answers feed ad angles, headlines, objections and product images.
 
 `index.html` is the working copy: a clickable phone preview with every line of wording
-editable beside it, plus the Zigpoll and Shopify setup steps. `bulbs.webp` is the pack photo it uses.
+editable beside it, plus the Zigpoll and Shopify setup steps. `bulbs.webp` is the pack photo it uses and
+`raffle-tickets.webp` is a small copy of `../images/blomar-raffle-tickets-fan-of-5.webp`.
 
 **Source:** "Post-purchase survey: how it works", a two-page PDF the user shared on 28 Dec 2026.
 It names no author.
@@ -38,12 +39,17 @@ to email, so they are the faster way to reach 50 answers.
   Shopify blocks custom styling on the Thank you page. People who skip question 4 go from 3 to 5.
 - **Subtitle under "Thank you, [name]!":** Shopify's heading has no subtitle field, but an app block can
   sit directly below it, on Basic too. Shopify's free Checkout Blocks app adds the text, and the
-  Zigpoll block goes under it. Not yet tested on the store.
+  Zigpoll block goes under it. Not yet tested on the store. The user's wording (28 Dec 2026) offers 5
+  raffle tickets to win 6 free bulbs, with the ticket picture below it.
 - **Button colour:** the PDF sets it in Zigpoll. Zigpoll's docs say Thank you page blocks take their
   colours from Shopify's checkout branding, so `#F76600` only applies to the link version.
 
 ## Before it goes live
 
+- The subtitle offers a raffle for 6 free bulbs, but the offer and thank you screens still offer a full
+  refund for the best answers. Pick one and make all three match.
+- Everyone who sees the raffle has just bought. A prize draw that needs a purchase can count as an illegal
+  lottery in the US and Canada, so it needs a free way to enter and written rules. Get this checked.
 - Zigpoll was installed on 28 Dec 2026. Its free plan covers 50 responses (one per person) and 100
   emails a month. Past 50, every survey stops showing until the 1st.
 - 12 orders since 1 Nov still showed as in transit or out for delivery on 28 Dec. The email asks
