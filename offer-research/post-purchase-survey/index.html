@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LifeBulbs buyer survey</title>
+<meta name="claude:search" content="A clickable phone preview of a post-purchase survey for LifeBulbs, with every line of wording editable beside it. Switch between the Thank you page version and the past-buyer email version, turn questions on or off, copy the text into Zigpoll, and follow the setup steps. Orange and cream, like a survey builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fef5e4,#1d130b);--card:light-dark(#fff,#2a1d12);--ink:light-dark(#3b2516,#fbeeda);--soft:light-dark(#7a5b44,#cdb298);--line:light-dark(#ecd5b3,#4a3524);--hot:#f76600;--link:light-dark(#a84300,#ffa05c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--hot);color:#2a1509;padding-block:26px 22px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+header p{margin:0 0 18px;max-width:80ch;font-weight:500}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;background:#2a1509;border-radius:12px;padding:4px}
+button{font:600 15px/1.2 Poppins,system-ui,sans-serif;min-height:44px;border-radius:10px;border:0;padding:8px 16px;cursor:pointer;color:inherit;background:none}
+.seg button{color:#ffe9d3}.seg button[aria-pressed=true]{background:#fff;color:#2a1509}
+.btn{border:2px solid currentColor}
+:focus-visible{outline:3px solid light-dark(#1e2c62,#ffd9b8);outline-offset:2px}
+#saved{font-size:14px;font-weight:500}
+main{display:grid;gap:32px;padding-block:28px 40px}
+@media(min-width:860px){main{grid-template-columns:372px minmax(0,1fr);gap:44px}.stage{position:sticky;top:16px;align-self:start}}
+.stage{display:grid;justify-items:center;gap:12px}
+.phone{width:min(100%,360px);height:660px;background:#fff;color:#1c1c1c;border:9px solid light-dark(#221710,#6b4c34);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px #3b251633}
+.scr{color-scheme:light;overflow-y:auto;flex:1;padding:20px 16px 28px}
+.brand{font-weight:700;font-size:21px;border-bottom:1px solid #e6e6e6;padding:12px 16px;color:#1e2c62}
+.conf{border:1px solid #dedede;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.4}
+.conf b{display:block;font-size:17px}
+.sv{border:1px solid #dedede;border-radius:12px;padding:18px 16px}
+.sv h3{margin:0 0 6px;font-size:19px;line-height:1.3;white-space:pre-wrap}
+.sv p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#5a5a5a;white-space:pre-wrap}
+.red h3,.red p{color:#c70a0a}.red p{font-size:16px}
+.op{display:block;width:100%;text-align:left;border:1.5px solid #cfcfcf;margin-bottom:8px;font-weight:500;font-size:16px;color:#1c1c1c;background:#fff}
+.op:hover,.op.on{border-color:var(--hot);background:#fef5e4}
+.sv textarea,.sv input{width:100%;font:16px/1.45 Poppins,sans-serif;border:1.5px solid #bdbdbd;border-radius:10px;padding:10px;background:#fff;color:#1c1c1c;margin-bottom:10px}
+.sv textarea{height:112px;resize:none}
+.go{width:100%;background:var(--hot);color:#2a1509;font-size:17px;min-height:50px}.go:disabled{background:#e4e4e4;color:#666;cursor:default}
+.ord{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4;margin-top:16px;color:#444}.ord img{width:58px;border:1px solid #e2e2e2;border-radius:10px}
+.nav{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap;justify-content:center}
+.nav button{border:1.5px solid var(--line);background:var(--card)}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.q.cur{border-color:var(--hot)}.q.off .fields,.q.off .why{display:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.top b{font-size:17px}.top span{font-size:14px;color:var(--soft);flex:1 1 150px}
+.top button{font-size:14px;padding:6px 12px;color:var(--link)}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}.sw input{width:20px;height:20px;accent-color:var(--hot)}
+.fields label{display:block;font-size:13px;color:var(--soft);margin-top:8px}
+.fields textarea,#mail textarea{display:block;width:100%;font:500 16px/1.45 Poppins,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:9px 11px;resize:vertical;field-sizing:content;min-height:44px}
+.fields textarea:hover,#mail textarea:hover{border-color:var(--line)}
+.why{font-size:14px;color:var(--soft);margin:10px 0 0}
+.why strong{color:var(--ink)}
+section{border-top:1.5px solid var(--line);padding-block:32px}
+ol{padding-left:1.3em;margin:0;max-width:75ch}li{margin-bottom:10px}li::marker{font-weight:700;color:var(--link)}
+a{color:var(--link)}
+code{font:14px/1.5 ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+#mail .fields{max-width:680px}#mail textarea{background:var(--card);border-color:var(--line)}[hidden]{display:none!important}
+.note{background:var(--card);border-radius:12px;padding:12px 16px;max-width:75ch;margin:14px 0 0}
+</style></head><body>
+<header><div class="in">
+<h1>LifeBulbs buyer survey</h1>
+<p>Tap through it on the phone. Change any wording beside it and the phone updates.</p>
+<div class="bar">
+<div class="seg" role="group" aria-label="Which survey"><button id="v-new" aria-pressed="true">New buyers, Thank you page</button><button id="v-past" aria-pressed="false">Past buyers, by email</button></div>
+<button class="btn" id="copyall">Copy all the wording</button><span id="saved" role="status"></span>
+</div></div></header>
+<div class="in">
+<main>
+<div class="stage"><div class="phone"><div class="brand">Blomar</div><div class="scr" id="scr"></div></div>
+<div class="nav"><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button><button id="again">Start again</button></div></div>
+<div><div id="list"></div></div>
+</main>
+<section id="mail" hidden><h2>The email that sends them to it</h2>
+<div class="fields"><label for="m-sub">Subject</label><textarea id="m-sub" rows="1"></textarea><label for="m-body">Message</label><textarea id="m-body" rows="14"></textarea></div>
+<div class="bar" style="margin-top:12px"><button class="btn" id="copymail">Copy the email</button></div></section>
+<section data-for="new"><h2>Put it on your Thank you page</h2>
+<ol>
+<li>Install <a href="https://apps.shopify.com/search?q=Zigpoll">Zigpoll from the Shopify App Store</a>. Leave the template surveys it creates hidden.</li>
+<li>Make a new survey and add the screens in the order above. The Zigpoll question type is written next to each one.</li>
+<li>On the offer screen, turn <b>Hide title</b> on and put all of its text in <b>Fine print</b>. Leave Fine print empty on every other screen, or that text turns big and red too.</li>
+<li>On question 4, click <b>Add Presentation Logic</b> and choose <b>show</b>. Add one condition for each answer to question 3 except the first, and join them with <b>or</b>.</li>
+<li>In survey settings, set Delivery to <b>Page Embed</b> on <b>Thank You &amp; Order Status</b>, and target all customers at 100%. Turn on Hide back button, Advance automatically and email notifications. Turn <b>Allow resubmissions off</b>.</li>
+<li>In Settings → Design, set the button colour to <code>#F76600</code>.</li>
+<li>In <a href="https://admin.shopify.com/store/1yygu1-d4/settings/checkout">Shopify checkout settings</a>, click Customize and switch to the <b>Thank you</b> page. Add the Zigpoll block directly under Confirmation, set Fine Print Size to <b>Large</b> and Colour to <b>Critical</b>, then save.</li>
+<li>Set the survey Live, test it with Zigpoll's preview, then clear the preview answers.</li>
+</ol>
+<p class="note">The offer promises one full refund every month. Only switch it on if you'll pick someone each month, and check the competition rules where you sell.</p></section>
+<section data-for="past" hidden><h2>Send it to past buyers</h2>
+<ol>
+<li>In Zigpoll, duplicate the Thank you page survey and swap in the wording above. Add the <b>Email Capture</b> screen, because answers from a link may not show who sent them.</li>
+<li>Under Settings → Delivery → Format, choose <b>Link</b> and copy the Public Link.</li>
+<li>In Shopify, make a customer segment with this, so it only reaches LifeBulbs buyers who agreed to emails:<br><code id="seg">products_purchased(id: 15921702895799) = true AND email_subscription_status = 'SUBSCRIBED'</code> <button class="btn" id="copyseg">Copy</button></li>
+<li>Paste the email into Shopify Messaging, put the survey link on the button and send yourself a test first.</li>
+<li>Send it to the segment. Zigpoll's free plan pauses at 50 answers a month.</li>
+</ol></section>
+<section><h2>Turn the answers into ads</h2>
+<ol>
+<li>Log each answer in a sheet: who it's for, what set it off, what they used before, what went wrong with it, what they hope for, what nearly stopped them, age.</li>
+<li>Keep their exact phrases in one column. Those are your hooks and headlines.</li>
+<li>Look for patterns after 50 answers. Below that, read them for language and don't trust the percentages.</li>
+<li>To quote someone as a review, ask them first and say they were in with a chance of a refund.</li>
+</ol></section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const who={id:'q1',name:'Question 1',type:'Single Choice',kind:'tap',t:'Who are these bulbs for?',o:'Just me\nMe and others at home\nA parent or someone I look after\nA gift for someone else',why:'Splits every other answer by buyer. Shows how many people are buying for a parent.'};
+const used={id:'q3',name:'Question 3',type:'Single Choice',kind:'tap',t:'What did you rely on most in past power outages?',o:'Nothing, this is my first\nFlashlight or lantern\nCandles\nAnother emergency light bulb\nGenerator or power station\nSomething else',why:'Tells you what LifeBulbs is really up against. The first answer skips question 4.'};
+const think={id:'q4',name:'Question 4',type:'Long Answer, optional',kind:'type',opt:1,t:'What did you think of it?',h:'e.g. "When the power went out, it..."',why:'Complaints about the old way, for us-vs-them ads.'};
+const stop={id:'q6',name:'Question 6',type:'Single Choice, Write-in Answer on',kind:'tap',write:1,t:'Did anything almost stop you buying?',o:"Nothing\nNot sure they'd fit my lamps\nNot sure they'd work\nThe price\nNever heard of Blomar\nDelivery time\nSomething else",why:'What your product page and ads still need to answer.'};
+const age={id:'q7',name:'Question 7',type:'Single Choice',kind:'tap',t:'How old are you?',o:'Under 45\n45 to 54\n55 to 64\n65 to 74\n75 or over\nPrefer not to say',why:'Most of your buyers are 55 or over, so the older ages are split finer.'};
+const S={new:[
+{id:'offer',name:'Offer screen',type:'Text & Image, text in Fine print',kind:'intro',t:'We refund one order in full every month',h:"Want it to be yours? Tell us why you bought, in a few quick questions.\n\nWe choose the most honest, detailed answers, good or bad. If you're selected, we'll email you.",b:'Start'},
+who,
+{id:'q2',name:'Question 2',type:'Long Answer, required',kind:'type',t:'What made you buy LifeBulbs today? Tell us in your own words, and how you feel about it.',h:'e.g. "I bought these because..." Tap the microphone on your keyboard to say it instead.',why:'Your angles and hooks, in their words. The most valuable answer here.'},
+used,think,
+{id:'q5',name:'Question 5',type:'Long Answer, required',kind:'type',t:'What do you hope your LifeBulbs will do for you? Is there anything else you wish you had for an outage?',h:'e.g. "I hope..."',why:'The outcome they want, plus ideas for gifts and your next product.'},
+stop,age,
+{id:'end',name:'Thank you screen',type:'Thank You',kind:'end',t:'Thank you. We read every answer ourselves.',h:"If you're selected, we'll email you at the address on your order."}],
+past:[
+{id:'offer',name:'Offer screen',type:'Text & Image',kind:'intro',t:"We're refunding 3 LifeBulbs orders in full",h:"Want one to be yours? Tell us why you bought, in a few quick questions.\n\nWe choose the most honest, detailed answers, good or bad. If you're selected, we'll email you.",b:'Start'},
+who,
+{id:'q2',name:'Question 2',type:'Long Answer, required',kind:'type',t:'What made you buy LifeBulbs? Tell us in your own words, and how you felt at the time.',h:'e.g. "I bought these because..." Tap the microphone on your keyboard to say it instead.',why:'Your angles and hooks, in their words. The most valuable answer here.'},
+used,think,
+{id:'q5',name:'Question 5',type:'Long Answer, required',kind:'type',t:'Have you had a power outage since they arrived? Tell us what happened, or what you hope they\'ll do.',h:'e.g. "Since they arrived..."',why:'Real outage stories, which new buyers can\'t give you yet.'},
+stop,age,
+{id:'mail',name:'Email screen',type:'Email Capture, required',kind:'email',t:'Where should we email you if you\'re selected?',h:'We only use this to contact you about the refund.',why:'Without it you may not know whose order to refund.'},
+{id:'end',name:'Thank you screen',type:'Thank You',kind:'end',t:'Thank you. We read every answer ourselves.',h:"If you're selected, we'll email you."}]};
+const M={sub:'Why did you buy LifeBulbs?',body:"Hi [first name],\n\nYou bought LifeBulbs from us recently, and I'd love to know why, in your own words.\n\nIt's a few quick questions, and there are no wrong answers.\n\nTo say thank you, we're refunding 3 orders in full. We choose the most honest, detailed answers, good or bad. If you're selected, we'll email you.\n\n[Button: Answer the questions]\n\nIf your bulbs haven't arrived, or something isn't right, just reply and I'll sort it out.\n\nThank you,\n[your name]\nBlomar"};
+let v='new',i=0,ans={},E={},db=null,timer={},busy={};
+const key=id=>v+'-'+id,cur=s=>({...s,...(E[key(s.id)]||{})}),all=()=>S[v].map(cur),live=()=>all().filter(s=>s.off!==true),lines=s=>(s.o||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const skip=s=>{if(s.id!=='q4')return false;const q=live().find(x=>x.id==='q3');return !!q&&ans.q3!=null&&ans.q3===lines(q)[0]};
+function go(d){const L=live();let n=i+d;while(L[n]&&skip(L[n]))n+=d;i=Math.max(0,Math.min(L.length-1,n));phone()}
+function phone(){
+ const L=live();i=Math.min(i,L.length-1);const s=L[i],a=ans[s.id]||'';let b='';
+ if(s.kind==='intro')b=`<button class="go" data-go>${esc(s.b)}</button>`;
+ if(s.kind==='tap'){const o=lines(s);b=o.map((x,n)=>`<button class="op${a===x?' on':''}" data-op="${n}">${esc(x)}</button>`).join('');if(s.write&&o.length&&a===o[o.length-1])b+=`<input id="wr" aria-label="Your answer" placeholder="Type your answer"><button class="go" data-go>Next</button>`}
+ if(s.kind==='type')b=`<textarea id="ty" aria-label="Your answer">${esc(a)}</textarea><button class="go" data-go ${a||s.opt?'':'disabled'}>Next</button>`;
+ if(s.kind==='email')b=`<input id="ty" type="email" aria-label="Email" placeholder="you@example.com" value="${esc(a)}"><button class="go" data-go ${a?'':'disabled'}>Finish</button>`;
+ const box=`<div class="sv${s.kind==='intro'&&v==='new'?' red':''}"><h3>${esc(s.t)}</h3>${s.h?`<p>${esc(s.h)}</p>`:''}${b}</div>`;
+ $('scr').innerHTML=v==='new'?`<div class="conf"><b>Thank you, Margaret!</b>Your order is confirmed. You'll receive a confirmation email soon.</div>${box}<div class="ord"><img src="bulbs.webp" alt="LifeBulbs 6 Pack"><span>Blomar LifeBulbs<br>Warm Yellow / 6 Pack<br>Sample order</span></div>`:box;
+ $('scr').scrollTop=0;$('pos').textContent=(i+1)+' of '+L.length;
+ document.querySelectorAll('.q').forEach(q=>q.classList.toggle('cur',q.dataset.id===s.id));
+}
+const f=(s,k,l)=>s[k]==null?'':`<label for="${key(s.id)}-${k}">${l}</label><textarea id="${key(s.id)}-${k}" data-k="${k}" rows="1">${esc(s[k])}</textarea>`;
+function list(){
+ $('list').innerHTML=all().map(s=>`<div class="q${s.off?' off':''}" data-id="${s.id}"><div class="top"><b>${s.name}</b><span>${s.type}</span>${/^q/.test(s.id)?`<label class="sw"><input type="checkbox" id="${key(s.id)}-on" data-on ${s.off?'':'checked'}>Use it</label>`:''}<button data-copy>Copy</button><button data-undo ${E[key(s.id)]?'':'hidden'}>Undo my changes</button></div><div class="fields">${f(s,'t',s.kind==='intro'||s.kind==='end'?'Heading':'Question')}${f(s,'h',s.kind==='type'?'Helper text, keep it on one line':'Text')}${f(s,'o','Answers, one per line')}${f(s,'b','Button')}</div>${s.why?`<p class="why"><strong>What it gives you:</strong> ${esc(s.why)}</p>`:''}</div>`).join('');
+}
+function mailBox(){const m={...M,...(E['past-email']||{})};$('m-sub').value=m.sub;$('m-body').value=m.body}
+function show(){for(const x of['new','past'])$('v-'+x).setAttribute('aria-pressed',x===v);document.querySelectorAll('[data-for]').forEach(e=>e.hidden=e.dataset.for!==v);$('mail').hidden=v!=='past';list();mailBox();phone()}
+const say=t=>$('saved').textContent=t;
+function keep(k){try{localStorage.setItem('lb-survey',JSON.stringify(E))}catch{}
+ if(!db)return;say('Saving');clearTimeout(timer[k]);timer[k]=setTimeout(()=>push(k),700)}
+async function push(k){if(busy[k]){timer[k]=setTimeout(()=>push(k),400);return}busy[k]=1;delete timer[k];
+ try{const r=db.doc('edits/'+k);E[k]?await r.set({...E[k]}):await r.delete();if(!timer[k])say('Saved')}catch{say("Couldn't save online. Your changes are kept in this browser.")}busy[k]=0}
+const text=s=>[s.name+' ('+s.type+')',s.t,s.h,lines(s).map(x=>'- '+x).join('\n'),s.b?'Button: '+s.b:''].filter(Boolean).join('\n');
+async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=o,1500)}
+$('scr').addEventListener('click',e=>{const s=live()[i],o=e.target.closest('[data-op]');
+ if(o){const L=lines(s);ans[s.id]=L[+o.dataset.op];if(s.write&&+o.dataset.op===L.length-1){phone();$('wr')?.focus()}else go(1)}
+ else if(e.target.closest('[data-go]'))go(1)});
+$('scr').addEventListener('input',e=>{const s=live()[i];if(e.target.id!=='ty')return;ans[s.id]=e.target.value;const g=$('scr').querySelector('[data-go]');g.disabled=!s.opt&&!e.target.value.trim()});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('again').onclick=()=>{ans={};i=0;phone()};
+$('v-new').onclick=()=>{v='new';i=0;ans={};show()};$('v-past').onclick=()=>{v='past';i=0;ans={};show()};
+const card=e=>e.target.closest('.q'),jump=id=>{const n=live().findIndex(s=>s.id===id);if(n>=0&&n!==i){i=n;phone()}};
+$('list').addEventListener('focusin',e=>{const c=card(e);if(c&&e.target.dataset.k)jump(c.dataset.id)});
+$('list').addEventListener('input',e=>{const c=card(e),k=key(c.dataset.id);
+ if('on' in e.target.dataset){const at=live()[i]?.id;E[k]={...(E[k]||{}),off:!e.target.checked};c.classList.toggle('off',!e.target.checked);const n=live().findIndex(s=>s.id===(e.target.checked?c.dataset.id:at));i=n<0?Math.min(i,live().length-1):n}
+ else E[k]={...(E[k]||{}),[e.target.dataset.k]:e.target.value};
+ c.querySelector('[data-undo]').hidden=false;phone();keep(k)});
+$('list').addEventListener('click',e=>{const c=card(e);if(!c)return;const id=c.dataset.id;
+ if('copy' in e.target.dataset)copy(text(all().find(s=>s.id===id)),e.target);
+ if('undo' in e.target.dataset){delete E[key(id)];keep(key(id));list();phone()}});
+for(const k of['sub','body'])$('m-'+k).addEventListener('input',e=>{E['past-email']={...(E['past-email']||{}),[k]:e.target.value};keep('past-email')});
+$('copyall').onclick=e=>copy(live().map(text).join('\n\n'),e.currentTarget);
+$('copymail').onclick=e=>copy('Subject: '+$('m-sub').value+'\n\n'+$('m-body').value,e.currentTarget);
+$('copyseg').onclick=e=>copy($('seg').textContent,e.currentTarget);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v,i,ans,E}));
+const boot=d=>{if(d&&d.E){v=d.v;i=d.i;ans=d.ans;E=d.E}else try{E=JSON.parse(localStorage.getItem('lb-survey'))||{}}catch{}
+ show();
+ window.claude?.use?.('db').then(x=>{if(!x)return;db=x;let first=true;db.collection('edits').onSnapshot(s=>{
+  if(s.metadata?.fromCache&&first)return;first=false;
+  if(Object.keys(timer).length||Object.values(busy).some(Boolean)||/^(TEXTAREA)$/.test(document.activeElement?.tagName)&&document.activeElement.closest('.fields'))return;
+  const n={};s.docs.forEach(d=>n[d.id]={...d.data()});if(JSON.stringify(n)!==JSON.stringify(E)){E=n;show()}
+ },()=>say("Couldn't load saved changes."))}).catch(()=>{})};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
