@@ -32,13 +32,31 @@ to email, so they are the faster way to reach 50 answers.
 - **Question 6** adds "Not sure they'd fit my lamps", a doubt the product page has to answer.
 - **Question 7** splits the older ages (55 to 64, 65 to 74, 75 or over), since 83% of buyers in the
   Meta data were 55 or over.
-- **Skipping question 4:** Zigpoll's docs describe "show if" logic, not "hide if", so the steps say
-  to show it for every answer to question 3 except the first.
+- **Skipping question 4:** Zigpoll has both "show" and "hide" logic. The steps use "show", for every
+  answer to question 3 except the first, which is how its docs build branches.
+- **Button colour:** the PDF sets it in Zigpoll. Zigpoll's docs say Thank you page blocks take their
+  colours from Shopify's checkout branding, so `#F76600` only applies to the link version.
 
 ## Before it goes live
 
-- Zigpoll isn't installed on the store yet. Its free plan covers 50 answers a month.
+- Zigpoll was installed on 28 Dec 2026. Its free plan covers 50 responses (one per person) and 100
+  emails a month. Past 50, every survey stops showing until the 1st.
 - 12 orders since 1 Nov still showed as in transit or out for delivery on 28 Dec. The email asks
   anyone whose bulbs haven't arrived to reply.
 - Check the competition rules in the US and Canada, where the buyers are, before promising refunds.
 - Ask before quoting anyone as a review, and say they were in with a chance of a refund.
+
+## Connecting Zigpoll to Claude
+
+Zigpoll has an official connector (MCP) that is included on the free plan. It can create, edit and
+publish surveys, read responses and send invitations.
+
+1. In Claude, open Settings, then Connectors, then Add custom connector.
+2. Name it `Zigpoll` and use `https://mcp.zigpoll.com/mcp`.
+3. Click Connect and sign in to Zigpoll. An API key won't work here: it needs the browser sign-in.
+
+Worth adding once the survey is live (all on the free plan, per Zigpoll's docs):
+
+- **Google Sheets:** adds a row for every response. Zigpoll creates the sheet itself.
+- **Shopify customer tags:** saves an answer, such as who the bulbs are for, on the customer.
+- **Order Delivered email:** sends a second survey after delivery, to ask how the bulbs are working.

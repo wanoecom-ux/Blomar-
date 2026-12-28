@@ -78,23 +78,22 @@ code{font:14px/1.5 ui-monospace,monospace;background:var(--card);border:1px soli
 <div class="bar" style="margin-top:12px"><button class="btn" id="copymail">Copy the email</button></div></section>
 <section data-for="new"><h2>Put it on your Thank you page</h2>
 <ol>
-<li>Install <a href="https://apps.shopify.com/search?q=Zigpoll">Zigpoll from the Shopify App Store</a>. Leave the template surveys it creates hidden.</li>
+<li>Zigpoll is already installed. Open it from Apps in Shopify, and leave any template surveys it made hidden.</li>
 <li>Make a new survey and add the screens in the order above. The Zigpoll question type is written next to each one.</li>
 <li>On the offer screen, turn <b>Hide title</b> on and put all of its text in <b>Fine print</b>. Leave Fine print empty on every other screen, or that text turns big and red too.</li>
 <li>On question 4, click <b>Add Presentation Logic</b> and choose <b>show</b>. Add one condition for each answer to question 3 except the first, and join them with <b>or</b>.</li>
 <li>In survey settings, set Delivery to <b>Page Embed</b> on <b>Thank You &amp; Order Status</b>, and target all customers at 100%. Turn on Hide back button, Advance automatically and email notifications. Turn <b>Allow resubmissions off</b>.</li>
-<li>In Settings → Design, set the button colour to <code>#F76600</code>.</li>
-<li>In <a href="https://admin.shopify.com/store/1yygu1-d4/settings/checkout">Shopify checkout settings</a>, click Customize and switch to the <b>Thank you</b> page. Add the Zigpoll block directly under Confirmation, set Fine Print Size to <b>Large</b> and Colour to <b>Critical</b>, then save.</li>
+<li>In <a href="https://admin.shopify.com/store/1yygu1-d4/settings/checkout">Shopify checkout settings</a>, click Customize and switch to the <b>Thank you</b> page. Add the Zigpoll block directly under Confirmation, set Fine Print Size to <b>Large</b> and Colour to <b>Critical</b>, then save. The button colour here comes from your Shopify checkout branding, not from Zigpoll.</li>
 <li>Set the survey Live, test it with Zigpoll's preview, then clear the preview answers.</li>
 </ol>
 <p class="note">The offer promises one full refund every month. Only switch it on if you'll pick someone each month, and check the competition rules where you sell.</p></section>
 <section data-for="past" hidden><h2>Send it to past buyers</h2>
 <ol>
 <li>In Zigpoll, duplicate the Thank you page survey and swap in the wording above. Add the <b>Email Capture</b> screen, because answers from a link may not show who sent them.</li>
-<li>Under Settings → Delivery → Format, choose <b>Link</b> and copy the Public Link.</li>
+<li>In Settings → Design, set the button colour to <code>#F76600</code>. Then under Settings → Delivery → Format, choose <b>Link</b> and copy the Public Link.</li>
 <li>In Shopify, make a customer segment with this, so it only reaches LifeBulbs buyers who agreed to emails:<br><code id="seg">products_purchased(id: 15921702895799) = true AND email_subscription_status = 'SUBSCRIBED'</code> <button class="btn" id="copyseg">Copy</button></li>
 <li>Paste the email into Shopify Messaging, put the survey link on the button and send yourself a test first.</li>
-<li>Send it to the segment. Zigpoll's free plan pauses at 50 answers a month.</li>
+<li>Send it to the segment. On Zigpoll's free plan, both surveys stop showing after 50 people have answered in a month, and come back on the 1st.</li>
 </ol></section>
 <section><h2>Turn the answers into ads</h2>
 <ol>
