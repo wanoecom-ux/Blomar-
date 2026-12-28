@@ -130,7 +130,7 @@ stop,age,
 {id:'mail',name:'Email screen',type:'Email Capture, required',kind:'email',t:'Where should we email you if you\'re selected?',h:'We only use this to contact you about the refund.',why:'Without it you may not know whose order to refund.'},
 {id:'end',name:'Thank you screen',type:'Thank You',kind:'end',t:'Thank you. We read every answer ourselves.',h:"If you're selected, we'll email you."}]};
 const M={sub:'Why did you buy LifeBulbs?',body:"Hi [first name],\n\nYou bought LifeBulbs from us recently, and I'd love to know why, in your own words.\n\nIt's a few quick questions, and there are no wrong answers.\n\nTo say thank you, we're refunding 3 orders in full. We choose the most honest, detailed answers, good or bad. If you're selected, we'll email you.\n\n[Button: Answer the questions]\n\nIf your bulbs haven't arrived, or something isn't right, just reply and I'll sort it out.\n\nThank you,\n[your name]\nBlomar"};
-let v='new',i=0,ans={},E={},db=null,timer={},busy={};
+let v='new',i=0,ans={},E={},db=null,timer={},busy={},todo=new Set();
 const key=id=>v+'-'+id,cur=s=>({...s,...(E[key(s.id)]||{})}),all=()=>S[v].map(cur),live=()=>all().filter(s=>s.off!==true),lines=s=>(s.o||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const skip=s=>{if(s.id!=='q4')return false;const q=live().find(x=>x.id==='q3');return !!q&&ans.q3!=null&&ans.q3===lines(q)[0]};
 function go(d){const L=live();let n=i+d;while(L[n]&&skip(L[n]))n+=d;i=Math.max(0,Math.min(L.length-1,n));phone()}
@@ -152,10 +152,11 @@ function list(){
 function mailBox(){const m={...M,...(E['past-email']||{})};$('m-sub').value=m.sub;$('m-body').value=m.body}
 function show(){for(const x of['new','past'])$('v-'+x).setAttribute('aria-pressed',x===v);document.querySelectorAll('[data-for]').forEach(e=>e.hidden=e.dataset.for!==v);$('mail').hidden=v!=='past';list();mailBox();phone()}
 const say=t=>$('saved').textContent=t;
-function keep(k){try{localStorage.setItem('lb-survey',JSON.stringify(E))}catch{}
+const store=()=>{try{localStorage.setItem('lb-survey',JSON.stringify(E));localStorage.setItem('lb-unsaved',JSON.stringify([...todo]))}catch{}};
+function keep(k){todo.add(k);store();
  if(!db)return;say('Saving');clearTimeout(timer[k]);timer[k]=setTimeout(()=>push(k),700)}
-async function push(k){if(busy[k]){timer[k]=setTimeout(()=>push(k),400);return}busy[k]=1;delete timer[k];
- try{const r=db.doc('edits/'+k);E[k]?await r.set({...E[k]}):await r.delete();if(!timer[k])say('Saved')}catch{say("Couldn't save online. Your changes are kept in this browser.")}busy[k]=0}
+async function push(k){if(busy[k]){timer[k]=setTimeout(()=>push(k),400);return}busy[k]=1;delete timer[k];const was=JSON.stringify(E[k]);
+ try{const r=db.doc('edits/'+k);E[k]?await r.set({...E[k]}):await r.delete();if(JSON.stringify(E[k])===was)todo.delete(k);store();if(!todo.size)say('Saved')}catch{say("Couldn't save online. Your changes are kept in this browser.")}busy[k]=0}
 const text=s=>[s.name+' ('+s.type+')',s.t,s.h,lines(s).map(x=>'- '+x).join('\n'),s.b?'Button: '+s.b:''].filter(Boolean).join('\n');
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=o,1500)}
 $('scr').addEventListener('click',e=>{const s=live()[i],o=e.target.closest('[data-op]');
@@ -177,13 +178,13 @@ for(const k of['sub','body'])$('m-'+k).addEventListener('input',e=>{E['past-emai
 $('copyall').onclick=e=>copy(live().map(text).join('\n\n'),e.currentTarget);
 $('copymail').onclick=e=>copy('Subject: '+$('m-sub').value+'\n\n'+$('m-body').value,e.currentTarget);
 $('copyseg').onclick=e=>copy($('seg').textContent,e.currentTarget);
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({v,i,ans,E}));
-const boot=d=>{if(d&&d.E){v=d.v;i=d.i;ans=d.ans;E=d.E}else try{E=JSON.parse(localStorage.getItem('lb-survey'))||{}}catch{}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v,i,ans,E,todo:[...todo]}));
+const boot=d=>{if(d&&d.E){v=d.v;i=d.i;ans=d.ans;E=d.E;todo=new Set(d.todo)}else try{E=JSON.parse(localStorage.getItem('lb-survey'))||{};todo=new Set(JSON.parse(localStorage.getItem('lb-unsaved'))||[])}catch{}
  show();
  window.claude?.use?.('db').then(x=>{if(!x)return;db=x;let first=true;db.collection('edits').onSnapshot(s=>{
-  if(s.metadata?.fromCache&&first)return;first=false;
+  if(s.metadata?.fromCache&&first)return;if(first){first=false;todo.forEach(keep)}
   if(Object.keys(timer).length||Object.values(busy).some(Boolean)||/^(TEXTAREA)$/.test(document.activeElement?.tagName)&&document.activeElement.closest('.fields'))return;
-  const n={};s.docs.forEach(d=>n[d.id]={...d.data()});if(JSON.stringify(n)!==JSON.stringify(E)){E=n;show()}
+  const n={};s.docs.forEach(d=>n[d.id]={...d.data()});todo.forEach(k=>{if(E[k])n[k]=E[k];else delete n[k]});if(JSON.stringify(n)!==JSON.stringify(E)){E=n;store();show()}
  },()=>say("Couldn't load saved changes."))}).catch(()=>{})};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
